@@ -1,0 +1,8 @@
+# 保留本地的独立译文，发布目录仅为 articles
+/*.html
+!/index.html
+!/guide.html
+/dist/
+/.tmp/
+.DS_Store
+__pycache__/

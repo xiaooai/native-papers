@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>收录与维护 · 母语读论文</title>
+<style>
+body{background:#fbfaf6;color:#19212d;font:17px/1.95 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:6vh auto 10vh;max-width:730px;padding:0 6%}
+a{color:#2548b5;text-underline-offset:.25em}h1,h2{font-family:"Songti SC",SimSun,serif;font-weight:850;line-height:1.5}h1{font-size:36px}h2{margin:38px 0 12px;font-size:25px;border-top:1px solid #dcdedc;padding-top:26px}
+code{background:#eaeefa;color:#21419e;border-radius:4px;padding:3px 6px;font-size:.9em}li{margin:10px auto}ol,ul{padding-left:1.35em}
+</style>
+</head>
+<body>
+<a href="https://xiaooai.github.io/native-papers/">← 母语读论文</a>
+<h1>收录与维护</h1>
+<p>一篇文章对应一个独立的 HTML 文件。添加文章时，无须修改首页或手写清单。</p>
+<h2>发布一篇新译文</h2>
+<ol>
+<li>准备好可以独立打开的 UTF-8 编码 <code>.html</code> 文件。正文、样式、公式和配图都放在文件里。用浏览器打开，检查图文和原文链接。文件名会成为网址的一部分，选定后尽量保持不变。</li>
+<li>打开 <a href="https://github.com/xiaooai/native-papers/upload/main/articles">GitHub 的文章上传页</a>，把文件拖进去，提交到 <code>main</code>。仓库和网站均公开，请仅上传适合公开发布且已确认可以分享的内容。</li>
+<li><a href="https://github.com/xiaooai/native-papers/actions/workflows/pages.yml">查看自动发布进度</a>。发布成功后，文库、搜索结果和 <a href="https://xiaooai.github.io/native-papers/feed.xml">RSS</a> 会一起更新。要勘误，上传同名 HTML 覆盖原文件即可。</li>
+</ol>
+<h2>译文约定</h2>
+<ul>
+<li>使用自然的简体中文，保留原文的章节结构、论证过程、数据、公式、图注和脚注。区分作者观点与译者说明。</li>
+<li><strong>作者姓名不翻译。</strong>保留原文的拼写、顺序、大小写、连字符和变音符号。正文、署名和文库列表遵循同一规则。原文未署名时留空。</li>
+<li>图表和参考文献保留原样。图注可译成中文。对于交互图和视频，保留静态画面并链接到原文对应位置。</li>
+<li>标明原文出处。可以参考<a href="https://xiaooai.github.io/native-papers/articles/experience-time-scaling.html">首篇译文</a>的目录、阅读控件和图注格式。</li>
+</ul>
+<h2>首页如何识别文章</h2>
+<p>系统读取 HTML 的 <code>title</code>，找不到时依次使用首个一级标题和文件名。简介默认取首段，收录日期默认为文件首次提交日期。文件放入 <code>articles/</code> 目录即可，不需要其他配置。</p>
+<p>若生成的 HTML 自带 <code>meta</code> 标签，可选用 <code>author</code>、<code>original-title</code>、<code>source</code>、<code>description</code>、<code>keywords</code> 和 <code>date</code>。多名作者可用多个 author 标签，关键词用逗号分隔，日期格式为 YYYY-MM-DD。最新一篇标有 <code>featured=true</code> 的译文会成为本期选读。其他新译文会排到全部文章列表前面。</p>
+<p>维护者可在项目目录运行 <code>python3 scripts/publish.py</code>，再打开 <code>dist/index.html</code> 预览。命令只用 Python 标准库，在线发布由 GitHub Actions 自动执行。</p>
+</body></html>

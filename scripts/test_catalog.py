@@ -1,0 +1,32 @@
+from pathlib import Path
+import tempfile
+import unittest
+from xml.etree import ElementTree as ET
+
+import publish
+
+
+class Catalog(unittest.TestCase):
+    def test_authors(self):
+        raw = '''<title>读论文</title><meta name="author" content="Jürgen Schmidhuber">
+        <meta name="author" content="Fei-Fei Li"><meta name="date" content="2026-12-16">
+        <meta name="keywords" content="机器学习, 机器人学，机器学习">
+        <p>第一段</p>'''
+        a = publish.metadata(Path('带 空格.html'), raw)
+        self.assertEqual(a['author'], 'Jürgen Schmidhuber · Fei-Fei Li')
+        self.assertEqual(a['summary'], '第一段')
+        self.assertIn('%20', a['url'])
+        self.assertEqual(a['tags'], ['机器学习', '机器人学'])
+        self.assertEqual(ET.fromstring(publish.rss([a])).findtext('./channel/item/title'), a['title'])
+
+    def test_plain_html(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp, '经典译文.html')
+            p.write_text('<h1>标题</h1><p>无需配置</p>', encoding='utf-8')
+            a = publish.metadata(p, p.read_text(encoding='utf-8'))
+            self.assertEqual((a['title'], a['author'], a['summary']), ('标题', '', '无需配置'))
+            self.assertEqual(publish.metadata(p, '<p>仅有正文</p>')['title'], p.stem)
+
+    def test_invalid_source(self):
+        with self.assertRaises(ValueError):
+            publish.metadata(Path('test.html'), '<meta name="source" content="javascript:void(0)">')
