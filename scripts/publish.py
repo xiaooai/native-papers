@@ -14,6 +14,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://xiaooai.github.io/native-papers/'
+NAME = '格物译丛'
 CST = timezone(timedelta(hours=8))
 
 
@@ -105,7 +106,7 @@ def library_controls(html, entry):
     # 只给线上副本加入口。独立 HTML 文件仍可下载、双击阅读。
     original = './' + entry['url'].split('/', 1)[1]
     controls = (
-        '<a href="../index.html" aria-label="返回母语读论文文库" style="white-space:nowrap;font-weight:600">← 文库</a>'
+        f'<a href="../index.html" aria-label="返回{NAME}" style="white-space:nowrap;font-weight:600">← {NAME}</a>'
         '<span class="divider"></span>'
         '<a href="' + original + '" download title="保存为独立 HTML" style="white-space:nowrap">下载</a>'
     )
@@ -114,7 +115,7 @@ def library_controls(html, entry):
     else:
         back = ('<a href="../index.html" style="position:fixed;left:18px;bottom:18px;z-index:99;'
                 'padding:8px 14px;border-radius:8px;background:#163c9f;color:white;'
-                'text-decoration:none;font:14px/1.5 sans-serif">← 文库</a>')
+                f'text-decoration:none;font:14px/1.5 sans-serif">← {NAME}</a>')
         html = re.sub(r'</body\s*>', lambda m: back + m.group(), html, count=1, flags=re.I)
     return html
 
@@ -122,7 +123,7 @@ def library_controls(html, entry):
 def rss(entries):
     rss = ET.Element('rss', version='2.0')
     channel = ET.SubElement(rss, 'channel')
-    for key, value in [('title', '母语读论文'), ('link', SITE), ('description', '经典论文与技术长文的中文译本'), ('language', 'zh-CN')]:
+    for key, value in [('title', NAME), ('link', SITE), ('description', '经典论文与技术长文的中文译本'), ('language', 'zh-CN')]:
         ET.SubElement(channel, key).text = value
     for entry in entries[:30]:
         item = ET.SubElement(channel, 'item')
@@ -161,7 +162,7 @@ def build():
     (out / 'feed.xml').write_bytes(rss(entries))
     if (ROOT / 'guide.html').exists():
         shutil.copyfile(ROOT / 'guide.html', out / 'guide.html')
-    (out / '404.html').write_text(f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>未找到文章</title><main style="margin:16vh auto;max-width:540px"><h1>未找到这篇文章</h1><a href="{SITE}">返回母语读论文文库</a></main></html>', encoding='utf-8')
+    (out / '404.html').write_text(f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>未找到文章 · {NAME}</title><main style="margin:16vh auto;max-width:540px"><h1>未找到这篇文章</h1><a href="{SITE}">返回{NAME}</a></main></html>', encoding='utf-8')
     print(f'已生成 {len(entries)} 篇文章。')
 
 
