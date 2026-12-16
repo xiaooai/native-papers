@@ -15,7 +15,7 @@
 try{let t=localStorage.getItem('native-papers.theme');if(t)document.documentElement.dataset.theme=t}catch{}
 </script>
 <style>
-:root{color-scheme:light;--paper:#fbfaf6;--ink:#19212d;--soft:#606979;--dim:#6f7782;--rule:#dcdedc;--blue:#264abe;--blue-ink:#1944ac;--wash:#edf1fc;--chip:#efefea;--pale:#d7e5ff;--paler:#edf3ff;--orange:#ff6539;--display:"Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+:root{color-scheme:light;--paper:#fbfaf6;--ink:#19212d;--soft:#606979;--dim:#6f7782;--rule:#dcdedc;--blue:#264abe;--blue-ink:#1944ac;--wash:#edf1fc;--chip:#efefea;--pale:#d7e5ff;--paler:#edf3ff;--orange:#ff6539;--display:"Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
 :root[data-theme="dark"]{color-scheme:dark;--paper:#151b25;--ink:#e8ebf3;--soft:#b6c0d2;--dim:#a2aec0;--rule:#323d4f;--blue:#a2bbff;--blue-ink:#93b2f8;--wash:#223253;--chip:#222c3a;--pale:#283e67;--paler:#1c2942;--orange:#ff7750}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased}
@@ -97,7 +97,7 @@ kbd{font:12px var(--mono);border:1px solid var(--rule);border-radius:4px;padding
 .annotation{display:block;padding:23px 0;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
 .annotation .origin{display:flex;gap:20px;align-items:baseline;justify-content:space-between;font-size:13px;color:var(--soft)}
 .annotation time{font:12px var(--mono);white-space:nowrap}
-.annotation .excerpt{margin:12px 0 0;padding-left:15px;font:16px/1.78 var(--display);white-space:pre-line;border-left:3px solid var(--tone);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.annotation .excerpt{margin:12px 0 0;padding-left:15px;font:16px/1.78 var(--sans);white-space:pre-line;border-left:3px solid var(--tone);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .annotation .opinion{margin:9px 0 0 18px;white-space:pre-wrap;font:14px/1.75 var(--sans);color:var(--soft)}
 .annotation:hover .origin{color:var(--blue)}
 #none{padding:56px 0;text-align:center;border-bottom:1px solid var(--rule);color:var(--soft);line-height:1.8}
