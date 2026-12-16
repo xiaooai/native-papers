@@ -50,9 +50,9 @@ nav .group{gap:18px;color:var(--ink)}
 .meta b{font-weight:650;display:inline-flex;align-items:center;gap:10px;color:var(--blue);letter-spacing:.08em}
 .meta b:before{content:"";height:2px;width:24px;background:var(--blue)}
 .meta .point{width:3px;height:3px;background:var(--dim);border-radius:50%}
-.hero h1{font:900 clamp(33px,3.3vw,47px)/1.38 var(--display);letter-spacing:.015em;margin:20px 0 16px;text-wrap:balance;overflow-wrap:anywhere}
+.hero h1{font:900 clamp(31px,3vw,42px)/1.38 var(--display);letter-spacing:.015em;margin:20px 0 16px;text-wrap:balance;overflow-wrap:anywhere}
 .hero h1 a:hover{color:inherit}
-.hero p{max-width:33em;font-size:16px;color:var(--soft);line-height:1.94;text-wrap:pretty}
+.hero p{max-width:33em;font-size:15px;color:var(--soft);line-height:1.94;text-wrap:pretty}
 .buttons{gap:30px;margin-top:28px;font-size:15px;font-weight:550}
 .primary{display:inline-flex;align-items:center;gap:18px;padding:14px 22px;color:white;background:#284bbe;line-height:1.25;border-radius:7px}
 .primary:hover{background:#183aab;color:white}
@@ -65,7 +65,7 @@ nav .group{gap:18px;color:var(--ink)}
 .cover svg{width:100%;height:auto;display:block}
 #collection{margin:39px 0 0;min-height:240px}
 .section-heading{gap:13px}
-h2{font:900 28px/1.45 var(--display);letter-spacing:.02em}
+h2{font:900 26px/1.45 var(--display);letter-spacing:.02em}
 .count{font:500 13px var(--mono);color:var(--soft);background:var(--chip);padding:4px 9px;border-radius:14px}
 .tools{gap:21px;color:var(--soft);font-size:14px}
 .search{display:flex;align-items:center;gap:10px;border-radius:7px;background:transparent;border:1px solid var(--rule);height:40px;padding:0 10px 0 13px;width:274px}
@@ -85,8 +85,8 @@ kbd{font:12px var(--mono);border:1px solid var(--rule);border-radius:4px;padding
 .row{display:grid;grid-template-columns:103px 1fr 92px 32px;gap:25px;padding:26px 0;align-items:center;border-bottom:1px solid var(--rule)}
 .row time{font:13px var(--mono);color:var(--dim)}
 .row a{display:block;min-width:0}
-.row a strong{font:800 21px/1.55 var(--display);display:block}
-.row .sub{display:block;font:italic 15px/1.5 Georgia,serif;margin-top:3px;color:var(--soft);overflow-wrap:anywhere}
+.row a strong{font:800 19px/1.55 var(--display);display:block}
+.row .sub{display:block;font:italic 14px/1.5 Georgia,serif;margin-top:3px;color:var(--soft);overflow-wrap:anywhere}
 .row .byline{font:13px/1.6 var(--sans);margin:6px 0 0;color:var(--dim)}
 .duration{font-size:13px;color:var(--soft);display:flex;align-items:center;gap:7px;white-space:nowrap;justify-self:end}
 .duration .ico{width:16px;height:16px}
@@ -258,7 +258,7 @@ dialog a{font-size:15px;color:var(--blue)}
 <p>收藏只保存在当前浏览器。若发现错译、署名遗漏或有版权方面的意见，欢迎与维护者联系。</p>
 <a href="https://github.com/xiaooai/native-papers/issues" rel="noopener" target="_blank">在 GitHub 上反馈 ↗</a>
 </dialog>
-<script id="catalog" type="application/json"><!--catalog-->[{"title":"经验时扩展与机器人学“后权重”时代的曙光","original":"Experience-time Scaling and the Dawn of Post-weight Robotics","author":"","summary":"模型权重不变，机器人能靠练习学会什么？Astra 把 400 万次动作中积累的经验写进代码，让下一次抓取更稳、交接更准。","url":"articles/experience-time-scaling.html","date":"2026-12-16","tags":["机器人学","强化学习","具身智能"],"source":"https://experience-time-scaling.github.io/","minutes":43,"featured":true}]<!--/catalog--></script>
+<script id="catalog" type="application/json"><!--catalog-->[{"title":"苦涩的教训","original":"The Bitter Lesson","author":"Rich Sutton","summary":"从国际象棋、围棋到语音识别和计算机视觉，Rich Sutton 回顾了人工智能研究的 70 年。为什么最能用好算力的通用方法，最终总能胜出？","url":"articles/the-bitter-lesson.html","date":"2026-12-16","tags":["人工智能","机器学习","搜索"],"source":"https://www.cs.utexas.edu/~eunsol/courses/data/bitter_lesson.pdf","minutes":6,"featured":false},{"title":"经验时扩展与机器人学“后权重”时代的曙光","original":"Experience-time Scaling and the Dawn of Post-weight Robotics","author":"","summary":"模型权重不变，机器人能靠练习学会什么？Astra 把 400 万次动作中积累的经验写进代码，让下一次抓取更稳、交接更准。","url":"articles/experience-time-scaling.html","date":"2026-12-16","tags":["机器人学","强化学习","具身智能"],"source":"https://experience-time-scaling.github.io/","minutes":43,"featured":true}]<!--/catalog--></script>
 <script>
 const $ = s => document.querySelector(s);
 const data = JSON.parse($('#catalog').textContent.replace('<!--catalog-->','').replace('<!--/catalog-->',''));

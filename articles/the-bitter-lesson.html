@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="从国际象棋、围棋到语音识别和计算机视觉，Rich Sutton 回顾了人工智能研究的 70 年。为什么最能用好算力的通用方法，最终总能胜出？">
+<meta name="author" content="Rich Sutton">
+<meta name="original-title" content="The Bitter Lesson">
+<meta name="source" content="https://www.cs.utexas.edu/~eunsol/courses/data/bitter_lesson.pdf">
+<meta name="keywords" content="人工智能,机器学习,搜索">
+<meta name="date" content="2026-12-16">
+<title>苦涩的教训</title>
+<script>
+document.documentElement.classList.add("js");
+try{
+ let d=document.documentElement,theme=localStorage.getItem('native-papers.theme'),size=Number(localStorage.getItem('ets.size'));
+ if(theme==='dark'||theme==='light')d.dataset.theme=theme;
+ if(size>=16&&size<=25)d.style.setProperty('--size',size+'px');
+}catch(e){}
+</script>
+<style>
+:root{
+ color-scheme:light;--bg:#fcfbf8;--fg:#202833;--muted:#586472;--accent:#284fbc;--light:#ebf0fc;--rule:#dbdfe4;--card:#f3f4f5;--bar:rgba(252,251,248,.96);
+ --serif:Georgia,"Songti SC","Songti TC","Noto Serif CJK SC","Source Han Serif SC","STSong","SimSun",serif;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",Arial,sans-serif;
+ --size:18px;--width:750px;--edge:32px;--top:54px
+}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14181e;--fg:#e7e9ef;--muted:#abb5c4;--accent:#9db9ff;--light:#212e48;--rule:#323e4c;--card:#1d242d;--bar:rgba(20,24,30,.96)}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#14181e;--fg:#e7e9ef;--muted:#abb5c4;--accent:#9db9ff;--light:#212e48;--rule:#323e4c;--card:#1d242d;--bar:rgba(20,24,30,.96)}}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--top) + 22px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);margin:0;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+::selection{color:var(--fg);background:var(--light)}
+a{color:var(--accent);text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:.21em;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-decoration-skip-ink:auto}
+a:hover{color:var(--accent);text-decoration-color:currentColor}
+button{font:inherit;cursor:pointer;background:none;color:inherit;border:0;padding:0}
+button:hover{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:3px}
+button:disabled{opacity:.4;cursor:default}
+html:not(.js) .js-ui{display:none!important}
+.toolbar{border-bottom:1px solid var(--rule);background:var(--bar);position:sticky;top:0;z-index:8}
+.tools,.reading{display:flex;align-items:center}
+.tools{height:var(--top);padding:0 clamp(17px,3.2vw,64px);gap:17px;font-size:14px;color:var(--muted);font-weight:500}
+.tools button{height:36px;min-width:34px;display:flex;align-items:center;justify-content:center;border-radius:7px}
+.tools button:hover{background:var(--light)}
+#menu{gap:8px;white-space:nowrap;padding:0 6px;color:var(--fg)}
+.tools .current{font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-right:auto;letter-spacing:.025em}
+.tools .divider{display:inline-block;flex:0 0 1px;background:var(--rule);height:16px}
+.tools .reading{gap:4px;font-size:15px;font-family:var(--sans);font-variant-numeric:tabular-nums}
+.tools a{text-decoration:none;white-space:nowrap}
+#percent{width:43px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums}
+#progress{bottom:-1px;left:0;height:2px;background:var(--accent);position:absolute;width:100%;transform-origin:left;transform:scaleX(0)}
+svg.icon{height:19px;width:19px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+main{width:min(var(--width),100% - 2 * var(--edge));margin:0 auto;padding:0 0 80px;line-height:1.94;font-size:var(--size);font-family:var(--serif);line-break:strict;overflow-wrap:anywhere}
+.title{padding:52px 0 28px;border-bottom:1px solid var(--rule);text-align:center}
+.eyebrow{display:flex;align-items:center;font:600 13px/1.6 var(--sans);gap:12px;letter-spacing:.13em;color:var(--accent)}
+.eyebrow{justify-content:center}
+.eyebrow i{display:inline-block;height:1px;background:currentColor;width:22px;opacity:.48}
+h1,p{margin:0}
+h1{font-family:var(--serif);font-size:clamp(32px,4.5vw,48px);line-height:1.32;font-weight:900;letter-spacing:.025em;margin:17px auto 8px;text-wrap:balance}
+.original{font:italic 16px/1.5 Georgia,serif}
+.original a{color:var(--muted);text-decoration:none}
+.original a:hover{color:var(--accent)}
+
+.byline{display:flex;align-items:center;justify-content:center;gap:15px;margin:18px auto 0;font:14px/1.5 var(--sans);color:var(--muted)}
+.byline span{color:var(--fg);font:600 16px/1.5 Georgia,serif}
+.byline time{border-left:1px solid var(--rule);padding-left:15px}
+p{margin:1.22em 0;text-align:justify;hanging-punctuation:allow-end}
+em{font-style:normal;text-emphasis:filled dot;text-emphasis-position:under}
+.footline{margin:4em 0 0;border-top:1px solid var(--rule);padding-top:22px;display:flex;justify-content:space-between;font:500 14px/1.5 var(--sans)}
+.footline a{text-decoration:none}
+#toc{position:fixed;z-index:6;top:var(--top);left:max(16px,50% - 666px);width:244px;bottom:0;overflow:auto;padding:26px 10px 44px 4px;background:var(--bg);scrollbar-width:thin;scrollbar-color:var(--rule) transparent;overscroll-behavior:contain}
+#toc .head{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);letter-spacing:.15em;padding:0 12px 8px}
+#toc a{display:block;text-decoration:none;font-size:14px;line-height:1.55;padding:6px 9px 6px 12px;border-radius:5px}
+#toc a.part{font-weight:500;color:var(--fg);margin-top:5px}
+#toc .part span{color:var(--accent);margin-right:.55em;font-variant-numeric:tabular-nums}
+#toc a:hover,#toc a.on{background:var(--light);color:var(--accent)}
+#toc .close{display:none}
+#veil{display:none}
+@media(min-width:1330px){.collapsed #toc{display:none}}
+@media(max-width:1329px){
+ #toc{top:0;left:0;width:min(335px,87vw);z-index:12;padding:12px 15px 64px;visibility:hidden}
+ #toc a.part{font-size:15px}
+ #toc .close{display:block;width:40px;height:40px;font-size:25px}
+ .show #toc{visibility:visible}
+ .show #veil{display:block;position:fixed;inset:0;z-index:11;background:#08132666}
+ body.show{overflow:hidden}
+ html:not(.js) #toc{position:static;visibility:visible;max-height:270px;margin:0 auto;width:min(90%,750px);border-bottom:1px solid var(--rule)}
+}
+@media(max-width:760px){
+ :root{--size:18px;--edge:21px;--top:50px}
+ .tools{gap:9px;padding:0 13px}
+ .tools .reading{gap:0}
+ .tools button{min-width:32px}
+ .title{padding:40px 0 24px}
+ .original{font-size:15px;max-width:31em;margin:0 auto;text-wrap:balance}
+ .eyebrow{font-size:12px}
+ p{text-align:start}
+ .tools .current,.tools .current+.divider{display:none}
+ #percent{margin-right:auto;width:auto}
+}
+@media print{
+ :root{--fg:#171717!important;--bg:white!important;--muted:#4a4a4a!important;--accent:#234790!important;--size:12pt!important}
+ .toolbar,#toc,.footline{display:none!important}
+ main{width:100%;padding:0}
+ .title{padding-top:0}
+ h1{font-size:28pt}
+}
+</style>
+</head>
+<body>
+<header class="toolbar">
+<div class="tools">
+<!--LIBRARY-->
+<button class="js-ui" id="menu" type="button" aria-controls="toc" aria-label="开关目录"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg>目录</button><span class="divider"></span>
+<span class="current" id="current">算力与通用方法</span><span class="divider"></span>
+<span id="percent" class="js-ui">0%</span>
+<div class="reading js-ui">
+<button type="button" id="minus" aria-label="缩小字号" title="缩小字号">A−</button><button type="button" id="plus" aria-label="放大字号" title="放大字号">A＋</button>
+<button type="button" id="theme" aria-label="切换明暗主题" title="切换明暗主题"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path fill="currentColor" stroke="none" d="M12 3.4a8.6 8.6 0 0 0 0 17.2Z"/></svg></button>
+</div>
+<span class="divider"></span><a href="https://www.cs.utexas.edu/~eunsol/courses/data/bitter_lesson.pdf" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+</div><div id="progress"></div>
+</header>
+<div id="veil"></div>
+<nav id="toc" aria-label="段落导航"><div class="head"><b>段落导航</b><button type="button" class="close js-ui" aria-label="关闭目录">×</button></div>
+<a class="part" href="#top"><span>01</span>算力与通用方法</a>
+<a class="part" href="#chess"><span>02</span>国际象棋</a>
+<a class="part" href="#go"><span>03</span>围棋</a>
+<a class="part" href="#speech"><span>04</span>语音识别</a>
+<a class="part" href="#vision"><span>05</span>计算机视觉</a>
+<a class="part" href="#lesson"><span>06</span>教训为何苦涩</a>
+<a class="part" href="#search-and-learning"><span>07</span>搜索与学习</a>
+<a class="part" href="#discovery"><span>08</span>让智能体自己发现</a>
+</nav>
+<main>
+<header id="top" class="title">
+<div class="eyebrow">人工智能 <i></i> 随笔 <i></i> 中文译本</div>
+<h1>苦涩的教训</h1>
+<div class="original" lang="en"><a href="https://www.cs.utexas.edu/~eunsol/courses/data/bitter_lesson.pdf" target="_blank" rel="noopener noreferrer">The Bitter Lesson ↗</a></div>
+<div class="byline"><span lang="en">Rich Sutton</span><time datetime="2019-03-13">2019 年 3 月 13 日</time></div>
+</header>
+
+<p id="computation">回顾人工智能研究的 70 年历程，最值得记取的一条教训是，能充分利用算力的通用方法，到头来效果最好，而且好得多。根本原因在于摩尔定律。说得更准确些，是摩尔定律所揭示的一个更普遍的趋势，即单位计算成本持续呈指数级下降。做人工智能研究时，人们大多把智能体可用的算力当成一个常量。倘若算力真的固定不变，能提高性能的办法确实不多，借助人类知识就是其中之一。可是，只要把时间跨度拉得比一般研究项目的周期稍长一点，可用的算力就必然会大幅增加。为了在短期内做出看得见的改进，研究者往往会借助自己掌握的领域知识。可从长远看，唯一要紧的是能否用好算力。这两条路本可以并行不悖，实际做起来却往往彼此妨碍。时间花在一条路上，就没法花在另一条路上。人在一条路上投入了心血，感情上也就难以割舍。况且，把人类知识引进来，往往会把方法弄得更复杂，反倒让那些善于利用算力的通用方法难以发挥作用。许多人工智能研究者过了很久才领悟到这个苦涩的教训。回顾几个最有代表性的例子，颇有启发。</p>
+
+<p id="chess">1997 年，计算机靠大规模的深度搜索击败了国际象棋世界冠军 Kasparov。当时，这个结果让大多数研究国际象棋程序的人很沮丧。他们一直想把人类对国际象棋独特结构的理解用到程序里。事实却证明，有个更简单的办法效果好得多，那就是以搜索为主，配上专门的硬件和软件。这些倚重人类知识的研究者输得很不服气。他们说，“蛮力”搜索这次也许是赢了，可这招并不通用，再说了，人哪是这么下棋的？他们一心盼着融入了人类经验的方法能赢，结果却令他们失望。</p>
+
+<p id="go">计算机围棋的研究走过了相似的道路，只是又晚了 20 年。起初，为了绕开搜索，人们花了极大的力气去利用人类的围棋知识，或是围棋本身的特点。可一旦能有效地开展大规模搜索，那些努力就全都无关紧要了，有些甚至适得其反。另一个关键是通过自我对弈来学习价值函数。在许多其他游戏中，甚至在国际象棋中，这个办法也同样重要。当然，在 1997 年那个首次击败世界冠军的程序里，学习并没有发挥多大作用。通过自我对弈来学习，乃至一般意义上的学习，都和搜索一样，能让海量算力派上用场。在人工智能研究中，利用海量算力最重要的两类技术就是搜索和学习。无论是围棋还是国际象棋，研究者起初都把力气花在利用人类对棋局的理解上，好少做些搜索。直到很久以后，他们才转而充分利用搜索和学习，取得了远为显著的成就。</p>
+
+<p id="speech">20 世纪 70 年代，美国国防高级研究计划局（DARPA）资助了一场早期的语音识别竞赛。许多参赛者采用了专为语音识别设计的方法，利用了人类对词、音素、人体声道等的认识。与之同台竞争的是一些较新的方法。它们以隐马尔可夫模型（HMM）为基础，更多地借助统计，计算量也大得多。这一次，又是统计方法胜过了依赖人类知识的方法。这场胜利引发了整个自然语言处理领域的一场大变革。在随后的几十年里，统计和计算逐渐占据了主导地位。近来，深度学习在语音识别中兴起，正是沿着同一方向迈出的最新一步。深度学习对人类知识的依赖更少，用的算力更多，再加上从庞大的训练集中学习，语音识别系统的性能由此大幅提高。和研究棋类游戏的同行一样，研究者总想让系统模仿人的思维。他们揣摩自己是怎么思考的，再试着把这套想法写进系统里。后来，摩尔定律让人们有了海量算力，人们也找到了用好这些算力的办法。这时才看清，先前那番努力到头来适得其反，还白白耗费了研究者大量的时间。</p>
+
+<p id="vision">计算机视觉也走过了相似的道路。早期的研究者有的把视觉看作寻找边缘的过程，有的认为是在寻找广义圆柱体，还有的用 SIFT 特征来解释视觉。如今，这些想法都被抛在一边了。现代深度神经网络只用到了卷积和某几种不变性的概念，效果却好得多。</p>
+
+<p id="lesson">这个教训分量很重。可我们整个领域至今还没把它吃透，仍在犯着同一类错误。要看清这些错误，真正抵挡住诱惑，就得先明白它们为什么那么诱人。我们得认清一个苦涩的事实。我们以为自己是怎样思考的，就把那套思路写进系统里，这种做法从长远看行不通。这个教训来自历史上反复出现的几件事。（1）人工智能研究者常常试图把知识预先写进智能体。（2）这在短期内总能奏效，也让研究者本人很有满足感。（3）但从长远看，进展会停滞，进一步的突破甚至会因此受阻。（4）最终，沿着相反的路走，靠搜索和学习不断扩大计算规模，才取得了突破。这样的成功带着一丝苦涩，人们往往也没能完全消化这个教训，因为落败的正是大家偏爱的、以人为中心的那套方法。</p>
+
+<p id="search-and-learning">我们从中应当学到的第一点，是通用方法有着巨大的威力。这些方法能随着算力的增加而不断扩大规模，即使可用的算力已经极其庞大，依然如此。<em>搜索</em>和<em>学习</em>这两种方法，似乎可以这样无限扩展下去。</p>
+
+<p id="discovery">第二点是，心智中实际包含的东西极其复杂，而且这种复杂性根本消除不了。要理解心智的内容，我们不该再一味寻求简单的解释。比如，我们总想用某种简单的方式来理解空间、物体、多个智能体或对称性。这些都是外部世界的一部分，而外部世界本就千变万化、错综复杂。它们的复杂性无穷无尽，我们不该把它们预先写进系统。我们只该把那些能发现并把握这种种复杂性的元方法写进去。关键在于，这些方法必须能够找到足够好的近似。至于具体怎么找，我们应该让方法自己去搜索，无须亲自代劳。我们希望 AI 智能体也能像我们一样，自己有所发现，而不只是装着我们已经发现的东西。把我们已有的发现预先写进去，只会让我们更难看清，究竟怎样才能让智能体自己作出发现。</p>
+
+<footer class="footline"><a href="#top">回到开头 ↑</a><a href="https://www.cs.utexas.edu/~eunsol/courses/data/bitter_lesson.pdf" target="_blank" rel="noopener noreferrer">查看英文原文（PDF）↗</a></footer>
+</main>
+<script>
+(()=>{
+ const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s)),root=document.documentElement,body=document.body,nav=$('#toc'),menu=$('#menu');
+ const links=$$('#toc a'),heads=links.map(a=>document.getElementById(a.hash.slice(1))),small=matchMedia('(max-width:1329px)');
+ function refreshMenu(){menu.setAttribute('aria-expanded',small.matches?body.classList.contains('show'):!body.classList.contains('collapsed'))}
+ function hide(){body.classList.remove('show');refreshMenu()}
+ function keepInView(l){
+  const a=l.getBoundingClientRect(),b=nav.getBoundingClientRect();
+  if(a.top<b.top+10||a.bottom>b.bottom-10)nav.scrollTop+=a.top-b.top-b.height*.33;
+ }
+ menu.onclick=()=>{
+  body.classList.toggle(small.matches?'show':'collapsed');refreshMenu();
+  if(small.matches&&body.classList.contains('show')){let l=$('#toc a.on')||links[0];keepInView(l);l.focus({preventScroll:true})}
+ };
+ $('#veil').onclick=hide;$('#toc .close').onclick=hide;nav.addEventListener('click',e=>{if(e.target.closest('a'))hide()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+ small.addEventListener('change',hide);refreshMenu();
+ let pending=false,prev=-1;
+ function repaint(){
+  pending=false;
+  const max=root.scrollHeight-innerHeight,p=max>0?Math.max(0,Math.min(1,scrollY/max)):0;
+  $('#progress').style.transform='scaleX('+p+')';$('#percent').textContent=Math.round(p*100)+'%';
+  let k=0;while(k+1<heads.length&&heads[k+1].getBoundingClientRect().top<115)k++;
+  if(p>=.99995){
+   const target=links.findIndex(link=>link.hash===location.hash);
+   k=target>=k?target:heads.length-1;
+  }
+  if(prev!==k){
+   if(prev>=0){links[prev].classList.remove('on');links[prev].removeAttribute('aria-current')}
+   const l=links[k];l.classList.add('on');l.setAttribute('aria-current','location');
+   $('#current').textContent=l.lastChild.textContent;
+   if(!small.matches&&!nav.matches(':hover'))keepInView(l);prev=k;
+  }
+ }
+ function update(){if(!pending){pending=true;requestAnimationFrame(repaint)}}
+ window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);window.addEventListener('load',update);document.fonts.ready.then(update);
+ window.addEventListener('hashchange',update);update();
+ function save(k,v){try{localStorage.setItem(k==='theme'?'native-papers.theme':'ets.size',v)}catch(e){}}
+ $('#theme').onclick=()=>{let d=getComputedStyle(root).colorScheme==='dark';root.dataset.theme=d?'light':'dark';save('theme',root.dataset.theme)};
+ const size=()=>parseInt(getComputedStyle($('main')).fontSize);
+ function resize(delta){
+  const px=Math.max(16,Math.min(25,size()+delta));
+  if(delta){
+   const row=document.elementsFromPoint(innerWidth/2,Math.min(150,innerHeight/3)).find(el=>el.matches('p,h1')),start=row?.getBoundingClientRect().top;
+   root.style.setProperty('--size',px+'px');save('size',px);
+   if(row)scrollBy(0,row.getBoundingClientRect().top-start);
+  }
+  $('#minus').disabled=px===16;$('#plus').disabled=px===25;update();
+ }
+ $('#minus').onclick=()=>resize(-1);$('#plus').onclick=()=>resize(1);resize(0);
+})();
+</script>
+</body>
+</html>
