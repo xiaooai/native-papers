@@ -94,6 +94,12 @@ kbd{font:12px var(--mono);border:1px solid var(--rule);border-radius:4px;padding
 .bookmark:hover{background:var(--wash)}
 .bookmark[aria-pressed=true]{color:var(--blue)}
 .bookmark[aria-pressed=true] svg{fill:currentColor}
+.annotation{display:block;padding:23px 0;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+.annotation .origin{display:flex;gap:20px;align-items:baseline;justify-content:space-between;font-size:13px;color:var(--soft)}
+.annotation time{font:12px var(--mono);white-space:nowrap}
+.annotation .excerpt{margin:12px 0 0;padding-left:15px;font:16px/1.78 var(--display);white-space:pre-line;border-left:3px solid var(--tone);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.annotation .opinion{margin:9px 0 0 18px;white-space:pre-wrap;font:14px/1.75 var(--sans);color:var(--soft)}
+.annotation:hover .origin{color:var(--blue)}
 #none{padding:56px 0;text-align:center;border-bottom:1px solid var(--rule);color:var(--soft);line-height:1.8}
 #none button{font-size:14px;color:var(--blue);padding:9px}
 .foot{color:var(--dim);font-size:13px;padding:37px 0 42px;gap:24px;flex-wrap:wrap}
@@ -122,6 +128,7 @@ dialog a{font-size:15px;color:var(--blue)}
 <nav aria-label="网站导航">
 <a class="tab active" id="home" href="#library">文库</a>
 <a class="tab" id="saved" href="#saved">我的收藏</a>
+<a class="tab" id="annotations" href="#annotations">我的标注</a>
 <button id="about">关于</button>
 <span class="rule"></span>
 <div class="group"><a class="icon" href="https://github.com/xiaooai/native-papers" aria-label="GitHub 仓库" title="GitHub 仓库" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="21" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.8-.25.8-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.76.4-1.27.74-1.56-2.58-.29-5.3-1.29-5.3-5.74 0-1.27.46-2.31 1.2-3.12-.11-.29-.51-1.48.12-3.07 0 0 .98-.31 3.2 1.2a11.12 11.12 0 0 1 5.82 0c2.21-1.51 3.19-1.2 3.19-1.2.64 1.59.23 2.78.12 3.07.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.06.79 2.13v3.2c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg></a>
@@ -255,7 +262,8 @@ dialog a{font-size:15px;color:var(--blue)}
 <div class="titlebar"><h2>关于格物译丛</h2><button aria-label="关闭" class="close">×</button></div>
 <p>希望你可以用最熟悉的语言，读完那些值得反复琢磨的论文和技术文章。</p>
 <p>这里收录由 AI 辅助翻译的中文论文和文章。作者姓名、图表内容和参考文献沿用原文，图注和表注译成中文。文中的“我们”指原作者，研究观点与实验结论也来自原文。遇到疑问，可以从译文跳转核对。</p>
-<p>收藏只保存在当前浏览器。若发现错译、署名遗漏或有版权方面的意见，欢迎与维护者联系。</p>
+<p>选中文字可高亮或写批注，点击已标注的文字可编辑或删除。收藏和标注只保存在当前浏览器。换设备或清除网站数据前，请在文章顶部的「标注」里导出备份。</p>
+<p>若发现错译、署名遗漏或有版权方面的意见，欢迎与维护者联系。</p>
 <a href="https://github.com/xiaooai/native-papers/issues" rel="noopener" target="_blank">在 GitHub 上反馈 ↗</a>
 </dialog>
 <script id="catalog" type="application/json"><!--catalog-->[{"title":"苦涩的教训","original":"The Bitter Lesson","author":"Rich Sutton","summary":"从国际象棋、围棋到语音识别和计算机视觉，Rich Sutton 回顾了人工智能研究的 70 年。为什么最能用好算力的通用方法，最终总能胜出？","url":"articles/the-bitter-lesson.html","date":"2026-12-16","tags":["人工智能","机器学习","搜索"],"source":"https://www.cs.utexas.edu/~eunsol/courses/data/bitter_lesson.pdf","minutes":6,"featured":false},{"title":"GPT-4 技术报告","original":"GPT-4 Technical Report","author":"OpenAI","summary":"GPT-4 能同时读图和理解文字。报告介绍如何在训练前预测模型表现，并用考试、学术基准和视觉任务评测它的能力。附 GPT-4 系统卡。","url":"articles/gpt-4.html","date":"2026-12-16","tags":["GPT 系列","语言模型","多模态"],"source":"https://arxiv.org/pdf/2303.08774v6","minutes":90,"featured":false},{"title":"GPT-3 · 语言模型是少样本学习者","original":"Language Models are Few-Shot Learners","author":"Tom B. Brown · Benjamin Mann · Nick Ryder · Melanie Subbiah · Jared Kaplan · Prafulla Dhariwal · Arvind Neelakantan · Pranav Shyam · Girish Sastry · Amanda Askell · Sandhini Agarwal · Ariel Herbert-Voss · Gretchen Krueger · Tom Henighan · Rewon Child · Aditya Ramesh · Daniel M. Ziegler · Jeffrey Wu · Clemens Winter · Christopher Hesse · Mark Chen · Eric Sigler · Mateusz Litwin · Scott Gray · Benjamin Chess · Jack Clark · Christopher Berner · Sam McCandlish · Alec Radford · Ilya Sutskever · Dario Amodei","summary":"给出一段指令和几个示例，模型就能学会一项新任务吗？这篇论文用 8 种规模的模型考察上下文学习，最大的 GPT-3 有 1750 亿个参数。","url":"articles/gpt-3.html","date":"2026-12-16","tags":["GPT 系列","语言模型","上下文学习"],"source":"https://arxiv.org/pdf/2005.14165v4","minutes":110,"featured":false},{"title":"GPT-2 · 语言模型是无监督的多任务学习者","original":"Language Models are Unsupervised Multitask Learners","author":"Alec Radford · Jeffrey Wu · Rewon Child · David Luan · Dario Amodei · Ilya Sutskever","summary":"只在网页文本上学习预测下一个词，模型能学会多少种任务？研究者用 WebText 训练 GPT-2，考察它在阅读理解、翻译、问答等任务上的零样本表现。","url":"articles/gpt-2.html","date":"2026-12-16","tags":["GPT 系列","语言模型","多任务学习"],"source":"https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf","minutes":30,"featured":false},{"title":"GPT-1 · 通过生成式预训练提升语言理解能力","original":"Improving Language Understanding by Generative Pre-Training","author":"Alec Radford · Karthik Narasimhan · Tim Salimans · Ilya Sutskever","summary":"先让模型从大量无标注文本中学习，再用少量标注数据微调，同一个 Transformer 就可以做问答、判断文本蕴含关系和评估语义相似度。","url":"articles/gpt-1.html","date":"2026-12-16","tags":["GPT 系列","语言模型","预训练"],"source":"https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf","minutes":18,"featured":false},{"title":"经验时扩展与机器人学“后权重”时代的曙光","original":"Experience-time Scaling and the Dawn of Post-weight Robotics","author":"","summary":"模型权重不变，机器人能靠练习学会什么？Astra 把 400 万次动作中积累的经验写进代码，让下一次抓取更稳、交接更准。","url":"articles/experience-time-scaling.html","date":"2026-12-16","tags":["机器人学","强化学习","具身智能"],"source":"https://experience-time-scaling.github.io/","minutes":43,"featured":true}]<!--/catalog--></script>
@@ -327,14 +335,64 @@ function row(a) {
   item.append(date,link,minutes,star);
   return item;
 }
+function readAnnotations(){
+  const entries=[];
+  for(const article of data){
+    try{
+      const list=JSON.parse(localStorage.getItem('native-papers.annotations.v1:'+article.url)||'[]');
+      if(!Array.isArray(list))continue;
+      for(const n of list){
+        if(typeof n?.id!=='string'||!/^[a-z0-9-]{1,64}$/i.test(n.id)||typeof n.quote!=='string'||typeof n.body!=='string'||!Number.isSafeInteger(n.updated))continue;
+        entries.push({article,n});
+      }
+    }catch{}
+  }
+  return entries.sort((a,b)=>b.n.updated-a.n.updated);
+}
+function annotationRow({article,n}){
+  const item=el('a','','annotation');
+  item.href=article.url+'#gw-note-'+n.id;
+  const tones={sun:'#e9ae21',leaf:'#49b68a',sea:'#67a7ef',rose:'#e37b91'};
+  item.style.setProperty('--tone',Object.hasOwn(tones,n.color)?tones[n.color]:tones.sun);
+  const meta=el('div','','origin');
+  const when=new Date(n.updated);
+  meta.append(el('span',article.title+' ↗'),el('time',when.toLocaleDateString('zh-CN')));
+  item.append(meta,el('div',n.quote,'excerpt'));
+  if(n.body)item.append(el('div',n.body,'opinion'));
+  return item;
+}
 function refresh() {
   const onlySaved = location.hash==='#saved';
-  $('#home').classList.toggle('active',!onlySaved);
+  const onlyNotes = location.hash==='#annotations';
+  $('#home').classList.toggle('active',!onlySaved&&!onlyNotes);
   $('#saved').classList.toggle('active',onlySaved);
-  $('#featured').hidden = onlySaved || !selected;
-  $('#section-title').textContent = onlySaved?'我的收藏':'全部文章';
+  $('#annotations').classList.toggle('active',onlyNotes);
+  $('#featured').hidden = onlySaved || onlyNotes || !selected;
+  $('#section-title').textContent = onlyNotes?'我的标注':onlySaved?'我的收藏':'全部文章';
+  $('.select').hidden=onlyNotes;
+  $('#search').placeholder=onlyNotes?'搜索摘录、批注或文章':'搜索标题、作者或关键词';
+  $('#search').setAttribute('aria-label',$('#search').placeholder);
   const query = $('#search').value.trim().toLocaleLowerCase()
     .replace(/\bgpt[\s‑–-]*(\d+)\b/g,'gpt-$1').split(/\s+/);
+  for (const t of $('#tags').children) {
+    t.classList.toggle('active',t.value===topic);
+    t.setAttribute('aria-pressed',String(t.value===topic));
+  }
+  if(onlyNotes){
+    const all=readAnnotations();
+    const found=all.filter(({article,n})=>{
+      if(topic&&!article.tags.includes(topic))return false;
+      const keys=[article.title,article.original,article.author,...article.tags,n.quote,n.body].join(' ').toLocaleLowerCase();
+      return query.every(q=>keys.includes(q));
+    });
+    $('#count').textContent=found.length;
+    $('#results').replaceChildren(...found.map(annotationRow));
+    $('#none').hidden=found.length>0;
+    $('#none p').textContent=all.length?'没有找到匹配的标注。':'还没有标注。打开文章，选中文字即可高亮或写批注。标注只保存在当前浏览器。';
+    $('#none button').textContent=all.length?'清除筛选':'返回文库 →';
+    $('#none button').onclick=()=>{if(all.length)reset();else location.hash='library'};
+    return;
+  }
   const hits = data.filter(a => {
     if (onlySaved && !saved.has(a.url)) return false;
     if (topic && !a.tags.includes(topic)) return false;
@@ -350,10 +408,6 @@ function refresh() {
   $('#none p').textContent = empty?'还没有收藏。在文章右侧点击书签，即可留到以后读。':'没有找到匹配的文章。';
   $('#none button').textContent = empty?'返回文库 →':'清除筛选';
   $('#none button').onclick = () => {if (empty) location.hash='library'; else reset()};
-  for (const t of $('#tags').children) {
-    t.classList.toggle('active',t.value===topic);
-    t.setAttribute('aria-pressed',String(t.value===topic));
-  }
 }
 for (const tag of ['', ...tags]) {
   const b=el('button',tag||'全部','filter');

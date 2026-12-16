@@ -117,6 +117,30 @@ def library_controls(html, entry):
                 'padding:8px 14px;border-radius:8px;background:#163c9f;color:white;'
                 f'text-decoration:none;font:14px/1.5 sans-serif">← {NAME}</a>')
         html = re.sub(r'</body\s*>', lambda m: back + m.group(), html, count=1, flags=re.I)
+    return with_annotations(html, entry['url'])
+
+
+def without_annotations(html):
+    """重新收录已下载的译文时，去掉旧工具，避免重复安装或计入阅读时长。"""
+    for part in ('style', 'ui'):
+        start, end = f'<!--gw-{part}-->', f'<!--/gw-{part}-->'
+        prefix, found, rest = html.partition(start)
+        if found and end in rest:
+            html = prefix + rest.partition(end)[2]
+    return html
+
+
+def with_annotations(html, url):
+    """将标注工具内嵌在发布的 HTML 中，单页下载后仍可使用。"""
+    component = (ROOT / 'scripts' / 'annotations.html').read_text(encoding='utf-8')
+    style, controls = component.split('<!--controls-->', 1)
+    for part, tag, content in [('style', 'head', style), ('ui', 'body', controls)]:
+        start, end = f'<!--gw-{part}-->', f'<!--/gw-{part}-->'
+        block = start + content.replace('__ARTICLE_URL__', escape(url)) + end
+        close = 0 if tag == 'head' else len(html)
+        for match in re.finditer(rf'</{tag}\s*>', html, re.I):
+            close = match.start()
+        html = html[:close] + block + html[close:]
     return html
 
 
@@ -143,7 +167,7 @@ def build():
     for path in sorted(source.iterdir()):
         if not path.is_file() or path.is_symlink() or path.name.startswith('.') or path.suffix.lower() != '.html':
             continue
-        raw = path.read_text(encoding='utf-8-sig')
+        raw = without_annotations(path.read_text(encoding='utf-8-sig'))
         entry = metadata(path, raw)
         entries.append(entry)
         (out / 'articles' / path.name).write_text(library_controls(raw, entry), encoding='utf-8')

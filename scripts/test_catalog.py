@@ -30,3 +30,23 @@ class Catalog(unittest.TestCase):
     def test_invalid_source(self):
         with self.assertRaises(ValueError):
             publish.metadata(Path('test.html'), '<meta name="source" content="javascript:void(0)">')
+
+    def test_annotation_controls(self):
+        html = ('<!doctype html><HTML><HEAD><title>İ 读论文</title></HEAD>'
+                '<BODY><!--LIBRARY--><main><p>选中这句。</p></main></BODY></HTML>')
+        url = 'articles/%E8%AF%BB.html'
+        page = publish.library_controls(html, {'url': url})
+        self.assertIn('data-article="' + url + '"', page)
+        self.assertIn('<!--/gw-style--></HEAD>', page)
+        self.assertIn('<!--/gw-ui--></BODY>', page)
+        self.assertEqual(page.count('id="gw-toggle"'), 1)
+        self.assertIn('download title="保存为独立 HTML"', page)
+        clean = publish.without_annotations(page)
+        self.assertNotIn('gw-notes', clean)
+        self.assertEqual(publish.with_annotations(clean, url), page)
+
+    def test_annotation_fragment(self):
+        fragment = '<p>不带模板的 HTML 也能标注</p>'
+        page = publish.with_annotations(fragment, 'articles/test.html')
+        self.assertIn('id="gw-panel"', page)
+        self.assertEqual(publish.without_annotations(page), fragment)

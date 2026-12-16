@@ -1,0 +1,497 @@
+<style>
+/* 标注用半透明色叠在纸面上，保留正文的字形和行高。 */
+:root{--gw-sun:#f5bd34;--gw-leaf:#52bf97;--gw-sea:#6aaef7;--gw-rose:#f08192}
+[data-gw-color="sun"]{--gw-tint:var(--gw-sun)}
+[data-gw-color="leaf"]{--gw-tint:var(--gw-leaf)}
+[data-gw-color="sea"]{--gw-tint:var(--gw-sea)}
+[data-gw-color="rose"]{--gw-tint:var(--gw-rose)}
+mark.gw-mark{font:inherit;color:inherit;padding:0;cursor:pointer;background:color-mix(in srgb,var(--gw-tint) 35%,transparent);border-radius:2px}
+mark.gw-mark.gw-written{box-shadow:inset 0 -1.5px var(--gw-tint)}
+mark.gw-mark:hover,mark.gw-mark.gw-found{background:color-mix(in srgb,var(--gw-tint) 61%,transparent)}
+#gw-notes{--gw-line:var(--rule,#d9dce2);--gw-paper:var(--bg,#fcfbf8);--gw-ink:var(--fg,#202833);--gw-blue:var(--accent,#284fbc);--gw-sub:var(--muted,#586472);--gw-hover:var(--light,#ebf0fc);--gw-shadow:0 6px 32px #1023401c,0 1px 4px #1023400a}
+#gw-notes,#gw-notes *{box-sizing:border-box}
+#gw-notes,#gw-notes dialog,#gw-toggle{font:400 14px/1.6 var(--sans,system-ui,sans-serif);letter-spacing:0;color:var(--gw-ink,inherit)}
+#gw-notes [hidden],#gw-toggle [hidden]{display:none!important}
+#gw-toggle{gap:7px;white-space:nowrap;padding:0 6px;cursor:pointer;color:var(--fg,#202833);background:none;border:none}
+#gw-toggle svg{width:17px;height:17px}
+#gw-toggle[aria-expanded=true],#gw-toggle:hover{color:var(--accent,#284fbc)}
+#gw-count{border-radius:6px;font:500 12px/1.6 var(--sans,system-ui);min-width:20px;padding:0 5px;background:var(--light,#ebf0fc);color:var(--accent,#284fbc)}
+#gw-toggle.gw-fixed{position:fixed;right:24px;top:18px;z-index:18;background:var(--bg,#fcfbf8);display:flex;align-items:center;border-radius:8px;padding:7px 12px;box-shadow:0 2px 10px #10234026}
+#gw-notes button,#gw-notes textarea{color:inherit;font:inherit;letter-spacing:0}
+#gw-notes button{padding:0;cursor:pointer;background:transparent;border:0;border-radius:6px;line-height:1.4;min-width:0;height:auto}
+#gw-notes button:hover{color:var(--gw-blue)}
+#gw-notes :focus-visible,#gw-toggle:focus-visible{outline:2px solid var(--gw-blue,#284fbc);outline-offset:2px}
+#gw-notes .gw-surface{background:var(--gw-paper);border:1px solid var(--gw-line);border-radius:12px;box-shadow:var(--gw-shadow);position:fixed}
+#gw-notes .gw-tools{display:flex;align-items:center;gap:6px}
+#gw-menu{padding:6px;z-index:31;user-select:none}
+#gw-notes .gw-colors{display:flex;align-items:center;gap:2px}
+#gw-notes .gw-swatch{display:grid;place-items:center;width:29px;height:30px}
+.gw-swatch:before{content:"";display:block;width:17px;height:17px;background:var(--gw-tint);border-radius:50%}
+.gw-swatch:is(:hover,[aria-pressed=true]):before{outline:1.5px solid var(--gw-tint);outline-offset:2px}
+#gw-notes .gw-bar{height:18px;width:1px;background:var(--gw-line)}
+#gw-notes .gw-action{display:flex;align-items:center;justify-content:center;gap:6px;min-height:30px;padding:4px 9px;font-size:13px;font-weight:500;white-space:nowrap}
+#gw-notes .gw-action:hover{background:var(--gw-hover)}
+#gw-notes .gw-save{color:var(--gw-paper);background:var(--gw-blue);padding-inline:17px}
+#gw-notes .gw-save:hover{filter:brightness(1.1);color:var(--gw-paper);background:var(--gw-blue)}
+#gw-notes .gw-remove{color:light-dark(#af323d,#ff9f9b);margin-right:auto}
+#gw-notes .gw-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#gw-notes .gw-heading b{font-size:16px;letter-spacing:.035em;font-weight:620}
+#gw-notes .gw-close{font:400 21px/28px Arial,sans-serif;width:28px;color:var(--gw-sub)}
+#gw-notes .gw-close:hover{background:var(--gw-hover)}
+#gw-panel{z-index:19;right:16px;top:calc(var(--top,54px) + 14px);bottom:18px;width:min(314px,100vw - 32px);display:flex;flex-direction:column}
+#gw-panel .gw-heading{padding:14px 14px 12px 18px;border-bottom:1px solid var(--gw-line)}
+#gw-items{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 16px}
+#gw-hint{margin:20px auto;color:var(--gw-sub);font-size:13px;line-height:1.85}
+#gw-notes .gw-entry{padding:15px 0 12px;border-bottom:1px solid var(--gw-line)}
+#gw-notes .gw-entry:last-child{border:0}
+#gw-notes .gw-jump{width:100%;display:block;text-align:left;line-height:1.65;overflow-wrap:anywhere}
+.gw-quote{white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;border-left:3px solid var(--gw-tint);padding-left:10px;font-family:var(--serif,serif)}
+.gw-comment{display:block;margin:9px 0 0 13px;font-size:13px;white-space:pre-wrap}
+#gw-notes .gw-editline{display:flex;align-items:center;justify-content:space-between;margin:7px 0 0 13px;color:var(--gw-sub);font-size:12px}
+#gw-notes .gw-editline button{font-size:12px;padding:3px 4px;color:var(--gw-blue)}
+#gw-foot{border-top:1px solid var(--gw-line);padding:12px 15px 14px}
+#gw-foot .gw-tools{justify-content:space-between}
+#gw-foot .gw-action{border:1px solid var(--gw-line);flex:1}
+#gw-foot small{display:block;color:var(--gw-sub);font-size:12px;margin-bottom:10px}
+#gw-notes #gw-editor{inset:0;margin:auto;width:min(456px,92vw);height:fit-content;max-height:88vh;overflow:auto;padding:19px 21px 20px;color:var(--gw-ink)}
+#gw-editor::backdrop{background:#0a142d58}
+#gw-editor form{margin:0}
+#gw-excerpt{display:block;max-height:19vh;overflow:auto;overflow-wrap:anywhere;margin:16px 0 12px;line-height:1.75}
+#gw-notes #gw-body{resize:vertical;margin:9px 0 13px;display:block;width:100%;min-height:88px;max-height:32vh;border:1px solid var(--gw-line);background:transparent;padding:10px 12px;border-radius:7px;outline-offset:0;line-height:1.65}
+#gw-body::placeholder{color:var(--gw-sub)}
+#gw-notes .gw-editor-actions{justify-content:flex-end}
+#gw-notes #gw-status{z-index:35;bottom:28px;left:50%;transform:translateX(-50%);padding:9px 16px;max-width:80vw;pointer-events:none;font-size:13px}
+#gw-error{color:light-dark(#af323d,#ff9f9b);font-size:13px;margin-bottom:10px}
+#gw-error:empty,#gw-status:empty{display:none}
+@media(min-width:1280px){#gw-panel{width:min(314px,50vw - 402px)}}
+@media print{#gw-notes,#gw-toggle{display:none!important}}
+</style>
+<!--controls-->
+<div id="gw-notes" data-article="__ARTICLE_URL__">
+  <button id="gw-toggle" type="button" title="查看本文标注" aria-expanded="false" aria-controls="gw-panel" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m5 15 10-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 19l-6 2zM14 5l5 5M13 21h8"/></svg>标注<span id="gw-count" hidden></span>
+  </button>
+  <div id="gw-menu" class="gw-tools gw-surface" role="group" aria-label="标注所选文字" hidden>
+    <div class="gw-colors"></div><span class="gw-bar"></span>
+    <button id="gw-add" type="button" class="gw-action">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v13H9l-5 4zM8 9h8M8 13h5"/></svg>写批注
+    </button>
+  </div>
+  <aside id="gw-panel" class="gw-surface" aria-label="本文标注" hidden>
+    <div class="gw-heading"><b>本文标注</b><button type="button" class="gw-close" aria-label="关闭标注列表">×</button></div>
+    <div id="gw-items"></div>
+    <div id="gw-foot">
+      <small>标注只保存在当前浏览器。清除网站数据或换设备前，请先导出备份。</small>
+      <div class="gw-tools">
+        <button type="button" id="gw-export" class="gw-action">导出标注</button>
+        <button type="button" id="gw-import" class="gw-action">导入标注</button>
+      </div>
+      <input hidden id="gw-file" type="file" accept=".json,application/json">
+    </div>
+  </aside>
+  <dialog id="gw-editor" class="gw-surface" aria-labelledby="gw-title">
+    <form>
+      <div class="gw-heading"><b id="gw-title">写批注</b><button type="button" class="gw-close" aria-label="关闭批注">×</button></div>
+      <div class="gw-quote" id="gw-excerpt"></div>
+      <div class="gw-colors" role="group" aria-label="高亮颜色"></div>
+      <textarea id="gw-body" rows="4" maxlength="5000" aria-label="批注内容" placeholder="写下你的想法，留空可只保留高亮" autofocus></textarea>
+      <div id="gw-error" role="alert"></div>
+      <div class="gw-tools gw-editor-actions">
+        <button type="button" class="gw-action gw-remove" hidden>删除标注</button>
+        <button type="button" id="gw-cancel" class="gw-action">取消</button>
+        <button type="submit" class="gw-action gw-save" title="⌘ / Ctrl + Enter">保存</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="gw-status" class="gw-surface" role="status" aria-live="polite"></div>
+</div>
+<script>
+(()=>{
+  'use strict';
+  const $=s=>document.querySelector(s);
+  const root=$('#gw-notes'), article=$('main')||$('article')||document.body;
+  const page=root.dataset.article, key='native-papers.annotations.v1:'+page;
+  const toggle=$('#gw-toggle'), count=$('#gw-count'), panel=$('#gw-panel'), items=$('#gw-items');
+  const menu=$('#gw-menu'), editor=$('#gw-editor'), excerpt=$('#gw-excerpt'), input=$('#gw-body');
+  const remove=editor.querySelector('.gw-remove'), status=$('#gw-status'), error=$('#gw-error');
+  const colors={sun:'黄色',leaf:'绿色',sea:'蓝色',rose:'粉色'};
+  const toolbar=$('.toolbar .tools');
+  if(toolbar)toolbar.insertBefore(toggle,toolbar.querySelector('#percent'));
+  else toggle.classList.add('gw-fixed');
+  toggle.hidden=false;
+
+  const el=(tag,cls,text)=>{
+    const node=document.createElement(tag);
+    node.className=cls;
+    if(text!=null)node.textContent=text;
+    return node;
+  };
+  let notes=[], places=new Map(), current, editing, chosen='sun', timer, selecting=false, pending;
+  function notify(message){
+    clearTimeout(timer);
+    status.textContent=message;
+    timer=setTimeout(()=>{status.textContent=''},3600);
+  }
+  function validate(arr){
+    if(!Array.isArray(arr))throw Error('标注格式不正确');
+    const ids=new Set();
+    return arr.map(data=>{
+      if(!data||typeof data!=='object')throw Error('标注格式不正确');
+      const {id,at,quote,before,after,color,body,updated}=data;
+      if(typeof id!=='string'||!/^[a-z0-9-]{1,64}$/i.test(id)||ids.has(id)||
+         !Number.isSafeInteger(at)||at<0||!Number.isSafeInteger(updated)||updated<0||updated>8640000000000000||
+         typeof color!=='string'||!Object.hasOwn(colors,color)||
+         typeof quote!=='string'||!quote.trim()||quote.length>16000||
+         typeof before!=='string'||before.length>48||typeof after!=='string'||after.length>48||
+         typeof body!=='string'||body.length>5000)throw Error('标注数据不完整或格式不正确');
+      ids.add(id);
+      return {id,at,quote,before,after,color,body,updated};
+    });
+  }
+  function read(){
+    const raw=localStorage.getItem(key);
+    return raw==null?[]:validate(JSON.parse(raw));
+  }
+  function change(update){
+    try{
+      const next=validate(update(read()));
+      localStorage.setItem(key,JSON.stringify(next));
+      notes=next;
+    }catch(e){
+      const message=e instanceof DOMException||e instanceof SyntaxError?
+        '无法保存，请检查浏览器存储权限和可用空间。':e.message;
+      if(editor.open)error.textContent=message;else notify(message);
+      return false;
+    }
+    refresh();
+    return true;
+  }
+  function load(){
+    try{notes=read()}catch{
+      notify('无法读取本地标注。请检查浏览器存储设置或备份。');
+      return;
+    }
+    refresh();
+  }
+
+  // 将可读文本映射到文档位置，忽略界面按钮、隐藏的公式副本和目录。
+  // 跨行内标签的选区仍视为一段，遇到段落边界则加入换行符。
+  function indexText(){
+    const walk=document.createTreeWalker(article,NodeFilter.SHOW_TEXT);
+    const skip='script,style,noscript,template,svg,dialog,nav,button,textarea,select,footer.footline,header.toolbar,#gw-notes,#gw-toggle,.katex-mathml,.mg-refs,.tools,.series,.back,.foot,.notenum,.original,h2 a[target],h3 a[target],h4 a[target],figcaption a[target]';
+    const rows=[];
+    let text='',block,node;
+    while((node=walk.nextNode())){
+      const value=node.data,owner=node.parentElement;
+      if(!value||(!value.trim()&&value.includes('\n'))||owner.closest(skip))continue;
+      const group=owner.closest('p,li,h1,h2,h3,h4,h5,figcaption,blockquote,td,th,pre,aside,summary,div');
+      if(block&&block!==group)text+='\n';
+      block=group;
+      rows.push({node,start:text.length,end:text.length+value.length});
+      text+=value;
+    }
+    return {text,rows};
+  }
+  function capture(range){
+    const {text,rows}=indexText();
+    let a=-1,b=-1;
+    for(const {node,start,end} of rows){
+      if(!range.intersectsNode(node))continue;
+      const from=node===range.startContainer?start+range.startOffset:start;
+      const to=node===range.endContainer?start+range.endOffset:end;
+      if(to<=from)continue;
+      if(a<0)a=from;
+      b=to;
+    }
+    if(a<0||b<=a)return;
+    const raw=text.slice(a,b),quote=raw.trim();
+    if(!quote)return;
+    if(quote.length>16000){notify('这段文字太长了，请分几次标注。');return}
+    a+=raw.length-raw.trimStart().length;
+    b=a+quote.length;
+    return {at:a,quote,before:text.slice(Math.max(0,a-48),a),after:text.slice(b,b+48)};
+  }
+  // 先核对原位置，再按摘录前后文重定位。重复且无法区分时保留批注供回看。
+  function locate(text,{quote,at,before,after}){
+    if(text.startsWith(quote,at)&&text.slice(Math.max(0,at-before.length),at)===before&&
+       text.startsWith(after,at+quote.length))return at;
+    let best=-1,score=-1,tied=false;
+    for(let pos=text.indexOf(quote);pos>=0;pos=text.indexOf(quote,pos+1)){
+      let l=0,r=0;
+      while(l<before.length&&text[pos-l-1]===before[before.length-l-1])l++;
+      while(r<after.length&&text[pos+quote.length+r]===after[r])r++;
+      if(l+r>score){score=l+r;best=pos;tied=false}
+      else if(l+r===score)tied=true;
+    }
+    return tied?-1:best;
+  }
+  function paint(){
+    const parents=new Set();
+    article.querySelectorAll('mark.gw-mark').forEach(mark=>{
+      parents.add(mark.parentNode);
+      mark.replaceWith(...mark.childNodes);
+    });
+    parents.forEach(p=>p.normalize());
+    places.clear();
+    if(!notes.length)return;
+    const {text,rows}=indexText();
+    const spans=[];
+    for(const note of notes){
+      const start=locate(text,note);
+      if(start>=0){
+        const span={start,end:start+note.quote.length,note};
+        spans.push(span);places.set(note.id,span);
+      }
+    }
+    spans.sort((a,b)=>a.start-b.start);
+    let next=0,active=[];
+    // 仅拆分文字节点，保留链接、公式和图注的原结构及事件。
+    for(const {node,start,end} of rows){
+      while(next<spans.length&&spans[next].start<end)active.push(spans[next++]);
+      active=active.filter(s=>s.end>start);
+      if(!active.length)continue;
+      const edges=new Set([start,end]);
+      active.forEach(s=>{edges.add(Math.max(start,s.start));edges.add(Math.min(end,s.end))});
+      const cuts=[...edges].sort((a,b)=>a-b);
+      const fragment=document.createDocumentFragment();
+      for(let j=1;j<cuts.length;j++){
+        const lo=cuts[j-1],hi=cuts[j],value=text.slice(lo,hi);
+        const hits=active.filter(s=>s.start<=lo&&s.end>=hi).sort((a,b)=>b.note.updated-a.note.updated);
+        if(!hits.length){fragment.append(value);continue}
+        const note=hits[0].note;
+        const mark=el('mark','gw-mark',value);
+        mark.dataset.gwId=note.id;
+        mark.dataset.gwColor=note.color;
+        mark.title=note.body||'点击编辑标注';
+        if(hits.some(s=>s.note.body))mark.classList.add('gw-written');
+        for(const hit of hits){
+          if(!hit.marks)hit.marks=[];
+          hit.marks.push(mark);
+        }
+        fragment.append(mark);
+      }
+      node.replaceWith(fragment);
+    }
+  }
+  function jump(note){
+    const spot=places.get(note.id);
+    if(!spot?.marks?.length){notify('原文位置已变化，已为你保留摘录和批注。');return}
+    const first=spot.marks[0];
+    for(let p=first.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
+    if(innerWidth<1280)showPanel(false);
+    first.scrollIntoView({block:'center',inline:'nearest'});
+    const marks=spot.marks;
+    marks.forEach(m=>m.classList.add('gw-found'));
+    setTimeout(()=>marks.forEach(m=>m.classList.remove('gw-found')),1350);
+  }
+  function renderList(){
+    items.replaceChildren();
+    const hint=el('div','','选中正文或图注，点颜色即可高亮，也可以写下批注。点击高亮文字可以编辑或删除。');
+    hint.id='gw-hint';
+    if(!notes.length){items.append(hint);return}
+    const pos=n=>places.get(n.id)?.start??Infinity;
+    for(const note of [...notes].sort((a,b)=>pos(a)-pos(b)||a.updated-b.updated)){
+      const card=el('div','gw-entry'),go=el('button','gw-jump');
+      card.dataset.gwColor=note.color;
+      go.title='回到原文';
+      go.dataset.gwId=note.id;
+      go.append(el('span','gw-quote',note.quote));
+      if(note.body)go.append(el('span','gw-comment',note.body));
+      go.onclick=()=>jump(note);
+      const row=el('div','gw-editline');
+      const label=places.has(note.id)?new Date(note.updated).toLocaleDateString('zh-CN'):'原文已变化 · 未定位';
+      const edit=el('button','','编辑');
+      edit.onclick=()=>openEditor(note);
+      row.append(el('span','',label),edit);
+      card.append(go,row);
+      items.append(card);
+    }
+  }
+  function refresh(){
+    paint();
+    count.hidden=!notes.length;
+    count.textContent=String(notes.length);
+    if(!panel.hidden)renderList();
+  }
+  function showPanel(open){
+    panel.hidden=!open;
+    toggle.setAttribute('aria-expanded',String(open));
+    if(open){dismiss();renderList()}
+  }
+  toggle.onclick=()=>showPanel(panel.hidden);
+  panel.querySelector('.gw-close').onclick=()=>{showPanel(false);toggle.focus()};
+function dismiss(){
+    clearTimeout(pending);
+    menu.hidden=true;
+    current=null;
+  }
+  function selectionMenu(){
+    clearTimeout(pending);
+    const sel=getSelection();
+    if(selecting||editor.open||!sel?.rangeCount||sel.isCollapsed)return dismiss();
+    const range=sel.getRangeAt(0);
+    if(!article.contains(range.startContainer)||!article.contains(range.endContainer)||
+       root.contains(range.startContainer)||root.contains(range.endContainer))return dismiss();
+    const rects=[...range.getClientRects()].filter(r=>r.width&&r.height&&r.bottom>0&&r.top<innerHeight);
+    if(!rects.length)return dismiss();
+    const value=capture(range);
+    if(!value)return dismiss();
+    current=value;
+    menu.hidden=false;
+    const w=menu.offsetWidth,h=menu.offsetHeight;
+    const anchor=sel.focusNode===range.startContainer&&sel.focusOffset===range.startOffset?rects[0]:rects.at(-1);
+    const y=anchor.bottom+h+18<=innerHeight?anchor.bottom+8:anchor.top-h-8;
+    menu.style.left=Math.max(10,Math.min(innerWidth-w-10,(anchor.left+anchor.right-w)/2))+'px';
+    menu.style.top=Math.max(8,Math.min(innerHeight-h-8,y))+'px';
+  }
+  function queueMenu(){
+    clearTimeout(pending);
+    if(!selecting&&!editor.open)pending=setTimeout(selectionMenu,90);
+  }
+  document.addEventListener('pointerdown',e=>{
+    if(menu.contains(e.target)||editor.open)return;
+    if(innerWidth<1280&&!panel.hidden&&!panel.contains(e.target)&&!toggle.contains(e.target))showPanel(false);
+    dismiss();
+    selecting=article.contains(e.target)&&!root.contains(e.target)&&e.button===0;
+  });
+  document.addEventListener('pointerup',()=>{
+    if(selecting){selecting=false;queueMenu()}
+  });
+  document.addEventListener('pointercancel',()=>{selecting=false;dismiss()});
+  document.addEventListener('selectionchange',queueMenu);
+  window.addEventListener('scroll',dismiss,{passive:true});
+  window.addEventListener('resize',dismiss);
+  menu.addEventListener('mousedown',e=>e.preventDefault());
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!editor.open&&!$('dialog[open]')){
+      if(!menu.hidden){dismiss();getSelection().removeAllRanges()}
+      else if(!panel.hidden){showPanel(false);toggle.focus()}
+    }
+    if(e.altKey&&e.code==='KeyM'&&!editor.open&&!$('dialog[open]')){
+      selectionMenu();
+      if(current){e.preventDefault();openEditor(current)}
+    }
+  });
+  article.addEventListener('click',e=>{
+    const mark=e.target.closest('mark.gw-mark');
+    if(!mark||!getSelection().isCollapsed||mark.closest('a,button,summary'))return;
+    const note=notes.find(n=>n.id===mark.dataset.gwId);
+    if(note)openEditor(note);
+  });
+  function persist(data,color,body){
+    const isEdit=!!data.id,updated=Date.now();
+    const id=data.id||Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
+    const ok=change(list=>{
+      const i=list.findIndex(n=>isEdit?n.id===id:(places.get(n.id)?.start??n.at)===data.at&&n.quote===data.quote);
+      if(isEdit&&(i===-1||list[i].updated!==data.updated))throw Error('这条标注已在其他页面更改，请重新打开。');
+      if(i<0)list.push({...data,id,color,body:body??'',updated});
+      else list[i]={...list[i],color,body:body??list[i].body,updated};
+      return list;
+    });
+    if(ok){getSelection().removeAllRanges();dismiss();notify(isEdit?'已更新标注':'已保存标注')}
+    return ok;
+  }
+  function pick(color){
+    chosen=color;
+    excerpt.dataset.gwColor=color;
+    editor.querySelectorAll('.gw-swatch').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.gwColor===color)));
+  }
+  for(const [color,name] of Object.entries(colors)){
+    for(const host of [menu,editor]){
+      const swatch=el('button','gw-swatch');
+      swatch.type='button';
+      swatch.dataset.gwColor=color;
+      swatch.title=name+'高亮';
+      swatch.setAttribute('aria-label',swatch.title);
+      swatch.onclick=()=>{
+        if(host===editor)pick(color);
+        else if(current){chosen=color;persist(current,color)}
+      };
+      host.querySelector('.gw-colors').append(swatch);
+    }
+  }
+  function openEditor(data){
+    editing=data.id?data:(notes.find(n=>n.quote===data.quote&&places.get(n.id)?.start===data.at)||data);
+    dismiss();getSelection().removeAllRanges();
+    $('#gw-title').textContent=editing.id?'编辑标注':'写批注';
+    excerpt.textContent=editing.quote;
+    input.value=editing.body||'';
+    error.textContent='';
+    remove.hidden=!editing.id;
+    remove.textContent='删除标注';
+    pick(editing.color||chosen);
+    editor.showModal();
+    input.focus({preventScroll:true});
+    input.setSelectionRange(input.value.length,input.value.length);
+  }
+  $('#gw-add').onclick=()=>{if(current)openEditor(current)};
+  editor.querySelector('form').onsubmit=e=>{
+    e.preventDefault();
+    if(persist(editing,chosen,input.value.trim()))editor.close();
+  };
+  editor.onkeydown=e=>{
+    if(!e.isComposing&&(e.ctrlKey||e.metaKey)&&e.key==='Enter'){
+      e.preventDefault();editor.querySelector('form').requestSubmit();
+    }
+  };
+  $('#gw-cancel').onclick=editor.querySelector('.gw-close').onclick=()=>editor.close();
+  remove.onclick=()=>{
+    if(remove.textContent!=='确认删除'){remove.textContent='确认删除';return}
+    if(change(list=>{
+      if(!list.some(n=>n.id===editing.id&&n.updated===editing.updated))throw Error('这条标注已在其他页面更改，请重新打开。');
+      return list.filter(n=>n.id!==editing.id);
+    })){editor.close();notify('已删除标注')}
+  };
+const file=$('#gw-file'), format='gewu-annotations-v1';
+  $('#gw-export').onclick=()=>{
+    if(!notes.length){notify('这篇文章还没有标注。');return}
+    const data=JSON.stringify({format,article:page,title:document.title,items:notes},null,2);
+    const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+    const link=el('a','');
+    link.href=url;
+    link.download=decodeURIComponent(page.split('/').pop()).replace(/\.html$/i,'')+'-标注.json';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  };
+  $('#gw-import').onclick=()=>file.click();
+  file.onchange=async()=>{
+    const selected=file.files[0];
+    if(!selected)return;
+    file.value='';
+    if(selected.size>16*1024*1024){notify('备份超过 16 MB，无法导入。');return}
+    try{
+      const data=JSON.parse(await selected.text());
+      if(data?.format!==format)throw Error();
+      if(data.article!==page){notify('这份备份属于另一篇文章，请在对应文章中导入。');return}
+      const incoming=validate(data.items);
+      let added=0;
+      if(change(list=>{
+        const ids=new Set(list.map(n=>n.id));
+        const signatures=new Set(list.map(n=>JSON.stringify([n.at,n.quote,n.body])));
+        for(const note of incoming){
+          const signature=JSON.stringify([note.at,note.quote,note.body]);
+          if(ids.has(note.id)||signatures.has(signature))continue;
+          ids.add(note.id);signatures.add(signature);
+          list.push(note);added++;
+        }
+        return list;
+      }))notify('已导入 '+added+' 条，跳过 '+(incoming.length-added)+' 条已有标注。');
+    }catch{notify('无法导入，请选择从本文导出的标注备份。')}
+  };
+  function followHash(){
+    const match=/^#gw-note-([a-z0-9-]+)$/i.exec(location.hash);
+    if(!match)return;
+    const note=notes.find(n=>n.id===match[1]);
+    if(!note){notify('当前浏览器中找不到这条标注。');return}
+    showPanel(true);
+    jump(note);
+    const index=[...items.querySelectorAll('.gw-jump')].find(b=>b.dataset.gwId===note.id);
+    if(index)items.scrollTop=index.offsetTop-64;
+  }
+  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)load()});
+  window.addEventListener('pageshow',e=>{if(e.persisted)load()});
+  window.addEventListener('hashchange',followHash);
+  load();
+  if(location.hash.startsWith('#gw-note-'))document.fonts.ready.then(()=>requestAnimationFrame(followHash));
+})();
+</script>
