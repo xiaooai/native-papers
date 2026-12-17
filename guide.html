@@ -20,6 +20,9 @@ code{background:#eaeefa;color:#21419e;border-radius:4px;padding:3px 6px;font-siz
 <li>打开 <a href="https://github.com/xiaooai/native-papers/upload/main/articles">GitHub 的文章上传页</a>，把文件拖进去，提交到 <code>main</code>。仓库和网站均公开，请仅上传适合公开发布且已确认可以分享的内容。</li>
 <li><a href="https://github.com/xiaooai/native-papers/actions/workflows/pages.yml">查看自动发布进度</a>。发布成功后，文库、搜索结果和 <a href="https://xiaooai.github.io/native-papers/feed.xml">RSS</a> 会一起更新。要勘误，上传同名 HTML 覆盖原文件即可。</li>
 </ol>
+<h2>书架分类</h2>
+<p>在文章的 <code>&lt;head&gt;</code> 里写入 <code>&lt;meta name="category" content="商业与投资"&gt;</code>，就能把它放进「商业与投资」书架。填入新的分类名会自动创建书架。留空时，首页采用第一个关键词，无关键词的文章归入「综合」。</p>
+<p>每篇译文只放在一个书架上。用 <code>keywords</code> 补充其他主题，例如为商业杂志加上「人工智能」「投资」。读者可以在首页按领域或关键词筛选，也可以切换到列表查看英文原题和署名。</p>
 <h2>目录与标注</h2>
 <p>电脑上默认在正文左侧展开目录。目录和正文可以分别滚动，点击章节跳转后目录会保持展开。点顶部的「目录」即可收起或重新展开，浏览器会在下次打开文章时沿用你的选择。</p>
 <p>发布时自动为文章加入标注工具。选中正文或图注后，点颜色即可高亮，点「写批注」可记下想法。点击高亮文字能改颜色、编辑或删除批注。顶部的「标注」按原文顺序列出本文摘录，文库的<a href="index.html#annotations">我的标注</a>可跨文章查找。</p>
@@ -34,6 +37,6 @@ code{background:#eaeefa;color:#21419e;border-radius:4px;padding:3px 6px;font-siz
 </ul>
 <h2>首页如何识别文章</h2>
 <p>系统读取 HTML 的 <code>title</code>，找不到时依次使用首个一级标题和文件名。简介默认取首段，收录日期默认为文件首次提交日期。文件放入 <code>articles/</code> 目录即可，不需要其他配置。</p>
-<p>若生成的 HTML 自带 <code>meta</code> 标签，可选用 <code>author</code>、<code>original-title</code>、<code>source</code>、<code>description</code>、<code>keywords</code> 和 <code>date</code>。多名作者可用多个 author 标签，关键词用逗号分隔，日期格式为 YYYY-MM-DD。最新一篇标有 <code>featured=true</code> 的译文会成为本期选读。其他新译文会排到全部文章列表前面。</p>
+<p>若生成的 HTML 自带 <code>meta</code> 标签，可选用 <code>author</code>、<code>original-title</code>、<code>source</code>、<code>category</code>、<code>description</code>、<code>keywords</code> 和 <code>date</code>。多名作者可用多个 author 标签，关键词用逗号分隔，日期格式为 YYYY-MM-DD。</p>
 <p>维护者可在项目目录运行 <code>python3 scripts/publish.py</code>，再打开 <code>dist/index.html</code> 预览。命令只用 Python 标准库，在线发布由 GitHub Actions 自动执行。</p>
 </body></html>

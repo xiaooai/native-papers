@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="格物译丛（Gewu Translations）收录经典论文与技术长文的中文全译本，保留原作者署名、图表、公式与参考文献。">
+<meta name="description" content="格物译丛（Gewu Translations）按领域收录经典论文、技术长文、投资书信与商业杂志的中文译本。">
 <meta property="og:site_name" content="格物译丛">
 <meta property="og:title" content="格物译丛 · Gewu Translations">
-<meta property="og:description" content="精选研究论文与技术长文的中文全译本。">
+<meta property="og:description" content="用中文读论文、长文、书信与杂志。">
 <meta name="referrer" content="no-referrer">
 <link rel="alternate" type="application/rss+xml" title="格物译丛" href="feed.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232847bb' d='M1 5l14 5v19L1 24zm30 0-14 5v19l14-5zM7 1l9 3 9-3v4l-9 3-9-3z'/%3E%3C/svg%3E">
@@ -29,9 +29,9 @@ a,button{transition:color .18s,background-color .18s}
 [hidden]{display:none!important}
 .shell{width:min(1120px,90%);margin:auto}
 .mast{border-bottom:1px solid var(--rule)}
-header,nav,.brand,.group,.titlebar,.tools,.meta,.buttons,.icon,.secondary,.brandmark,.foot,.section-heading{display:flex;align-items:center}
+header,nav,.brand,.group,.titlebar,.tools,.icon,.brandmark,.foot,.section-heading{display:flex;align-items:center}
 header,.titlebar,.foot{justify-content:space-between}
-header{height:82px}
+header{height:76px}
 .brand{gap:12px;white-space:nowrap}
 .wordmark{display:grid;justify-items:center;gap:5px;font:900 25px/1.05 var(--display);letter-spacing:.12em}
 .wordmark small{font:500 10px/1 Georgia,"Times New Roman",serif;letter-spacing:.085em;text-transform:uppercase;color:var(--soft)}
@@ -45,44 +45,63 @@ nav .tab.active:after{content:'';height:2px;background:var(--blue);position:abso
 .icon{justify-content:center;width:30px;height:32px}
 .ico{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 nav .group{gap:18px;color:var(--ink)}
-.hero{padding:51px 0 50px;display:grid;grid-template-columns:1.06fr 1fr;gap:28px;align-items:center;border-bottom:1px solid var(--rule)}
-.meta{gap:12px;color:var(--soft);font-size:14px;letter-spacing:.035em}
-.meta b{font-weight:650;display:inline-flex;align-items:center;gap:10px;color:var(--blue);letter-spacing:.08em}
-.meta b:before{content:"";height:2px;width:24px;background:var(--blue)}
-.meta .point{width:3px;height:3px;background:var(--dim);border-radius:50%}
-.hero h1{font:900 clamp(31px,3vw,42px)/1.38 var(--display);letter-spacing:.015em;margin:20px 0 16px;text-wrap:balance;overflow-wrap:anywhere}
-.hero h1 a:hover{color:inherit}
-.hero p{max-width:33em;font-size:15px;color:var(--soft);line-height:1.94;text-wrap:pretty}
-.buttons{gap:30px;margin-top:28px;font-size:15px;font-weight:550}
-.primary{display:inline-flex;align-items:center;gap:18px;padding:14px 22px;color:white;background:#284bbe;line-height:1.25;border-radius:7px}
-.primary:hover{background:#183aab;color:white}
-.primary .ico{transition:transform .2s}
-.primary:hover .ico{transform:translateX(3px)}
-.secondary{gap:5px;color:var(--soft);font-size:14px}
-.secondary .ico{width:16px;height:16px}
-.cover{color:var(--blue-ink);display:block;cursor:pointer}
-.cover:hover{color:var(--blue-ink)}
-.cover svg{width:100%;height:auto;display:block}
-#collection{margin:39px 0 0;min-height:240px}
-.section-heading{gap:13px}
-h2{font:900 26px/1.45 var(--display);letter-spacing:.02em}
-.count{font:500 13px var(--mono);color:var(--soft);background:var(--chip);padding:4px 9px;border-radius:14px}
+#collection{margin:32px 0 0;min-height:56vh}
+#collection>.titlebar{gap:18px;margin-bottom:34px}
+.section-heading{gap:16px;min-width:0}
+h1,h2{font:900 26px/1.4 var(--display);letter-spacing:.02em}
+h1{min-width:0}
+.pick{display:flex;align-items:center;gap:10px;position:relative}
+#section-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick .ico{height:18px;width:18px;color:var(--soft)}
+#tags{position:absolute;inset:0;width:100%;height:100%;opacity:0;font:15px var(--sans)}
+.pick:focus-within{outline:2px solid var(--blue);outline-offset:4px;border-radius:3px}
+.pick:hover{color:var(--blue)}
+.count,.quantity{font-size:13px;font-weight:400;white-space:nowrap;color:var(--soft);font-variant-numeric:tabular-nums}
 .tools{gap:21px;color:var(--soft);font-size:14px}
-.search{display:flex;align-items:center;gap:10px;border-radius:7px;background:transparent;border:1px solid var(--rule);height:40px;padding:0 10px 0 13px;width:274px}
+.search{display:flex;align-items:center;gap:10px;border-radius:7px;border:1px solid var(--rule);height:38px;padding:0 10px 0 13px;width:264px}
 .search .ico{width:17px;height:17px}
 .search input{min-width:0;width:100%;color:var(--ink);outline:none}
 .search input::placeholder{color:var(--dim)}
 .search:focus-within{border-color:var(--blue)}
 kbd{font:12px var(--mono);border:1px solid var(--rule);border-radius:4px;padding:1px 5px;color:var(--dim)}
 .select{display:flex;gap:7px;align-items:center;position:relative;white-space:nowrap}
-.select select{appearance:none;padding:10px 24px 10px 0}
+.select select{appearance:none;padding:10px 22px 10px 0}
 .select svg{position:absolute;right:0;width:15px;pointer-events:none}
-#tags{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:23px 0 21px}
-.filter{font-size:13px;color:var(--soft);padding:6px 14px;border-radius:20px;border:1px solid var(--rule)}
-.filter.active{color:var(--blue);background:var(--wash);border-color:transparent;font-weight:600}
-.filter:hover{color:var(--blue);border-color:var(--blue)}
-#results{border-top:1px solid var(--rule)}
-.row{display:grid;grid-template-columns:103px 1fr 92px 32px;gap:25px;padding:26px 0;align-items:center;border-bottom:1px solid var(--rule)}
+.view{display:flex;gap:2px;border:1px solid var(--rule);border-radius:7px;padding:2px}
+.view button{width:34px;border-radius:4px}
+.view [aria-pressed=true]{background:var(--wash);color:var(--blue)}
+.view .ico{width:18px;height:18px}
+#results.shelves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));--aisle:38px;--edge:10px;column-gap:var(--aisle);row-gap:26px}
+.shelf{grid-column:1/-1;min-width:0}
+.shelf.half{grid-column:span 1}
+.shelf h2{display:flex;gap:15px;align-items:center;font:750 20px/1.45 var(--display);letter-spacing:.045em;margin-bottom:20px}
+.shelf h2:after{content:'';flex:1;height:1px;background:var(--rule)}
+.shelf h2 button{letter-spacing:inherit}
+.quantity{font:400 12px/1 var(--sans);letter-spacing:.04em}
+.tier{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:calc(var(--aisle) + 2 * var(--edge));padding:0 var(--edge);margin-bottom:56px;isolation:isolate}
+.tier:last-child{margin-bottom:43px}
+.half .tier{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tier:before,.tier:after{content:"";position:absolute;inset:auto 0 0;z-index:-1;pointer-events:none}
+.tier:before{height:10px;bottom:-2px;background:linear-gradient(#c8bba75c,#e9e4d9);clip-path:polygon(1.5% 0,98.5% 0,100% 100%,0 100%)}
+.tier:after{height:6px;bottom:-8px;border-radius:1px 1px 3px 3px;background:linear-gradient(#faf7ed,#e3ddd1 38%,#d6cdbd);box-shadow:0 2px 3px #44321a1c,0 7px 10px -3px #42260020,0 16px 17px -7px #46392912}
+:root[data-theme=dark] .tier:before{background:linear-gradient(#242f40,#485263)}
+:root[data-theme=dark] .tier:after{background:linear-gradient(#5c6778,#384354 40%,#303a48);box-shadow:0 3px 6px #0005,0 10px 12px -4px #0004}
+.book{position:relative;justify-self:center;width:min(91%,var(--book-size,172px));container-type:inline-size;min-width:0}
+.jacket{--tone:#131f36;--cover:#f0dec1;--print:#393c47;display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:0.71;border-radius:3px 4px 4px 3px;color:var(--tone);background-color:var(--cover);box-shadow:1px 2px 2px #21190f30,3px 5px 8px #21190f1f,8px 6px 15px -5px #21190f2b;transition:transform .19s,box-shadow .19s;font-family:var(--display);isolation:isolate}
+.jacket:hover,.jacket:focus-visible{color:var(--tone);transform:translateY(-5px);box-shadow:1px 3px 3px #21190f30,3px 8px 12px #21190f21,9px 9px 17px -6px #21190f36}
+.jacket:before,.jacket:after{position:absolute;content:'';inset:0;pointer-events:none}
+.jacket:before{z-index:2;opacity:.10;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='125' height='125'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.95' d='M0 0H125V125H0z'/%3E%3C/svg%3E")}
+.jacket:after{z-index:3;background:linear-gradient(90deg,#0c091528 0,#ffffff35 1.1%,#fff0 3%,#00000021 4%,#ffffff14 5%,transparent 6%,transparent 98.4%,#0001);box-shadow:inset 0 0 0 1px #0001,inset 0 1px 1px #fff5,inset 0 -2px 1px #0002;border-radius:inherit}
+.jacket span,.jacket strong,.jacket small,.jacket svg{display:block}
+.jacket .art{position:absolute;left:0;bottom:0;width:100%;height:auto;z-index:-1}
+.jacket .imprint{font:600 5.8cqw/1.35 var(--sans);letter-spacing:.05em}
+.book-meta{position:absolute;top:calc(100% + 15px);display:flex;align-items:center;justify-content:space-between;gap:5px;inset-inline:0;color:var(--soft)}
+.book-meta .duration{font-size:12px;gap:5px}
+.book-meta .ico{width:15px;height:15px}
+.book-meta .bookmark{margin-right:-5px;width:27px;height:27px}
+.book-meta .bookmark .ico{width:17px;height:17px}
+@media(prefers-reduced-motion:reduce){.jacket{transition:none}.jacket:is(:hover,:focus-visible){transform:none}}
+.row{display:grid;grid-template-columns:114px 1fr 100px 32px;gap:25px;padding:26px 0;align-items:center;border-bottom:1px solid var(--rule)}
 .row time{font:13px var(--mono);color:var(--dim)}
 .row a{display:block;min-width:0}
 .row a strong{font:800 19px/1.55 var(--display);display:block}
@@ -111,8 +130,57 @@ dialog::backdrop{background:#0f203963}
 dialog p{color:var(--soft);font-size:15px;margin:15px 0}
 dialog a{font-size:15px;color:var(--blue)}
 .close{font-size:24px}
-@media(max-width:950px){.hero{grid-template-columns:1fr .85fr;gap:12px}.hero p{font-size:15px}.hero h1{font-size:3.5vw}.meta{font-size:13px}.row{gap:15px}.search{width:230px}}
-@media(max-width:740px){header{height:66px}.brand{font-size:20px;gap:6px}.brandmark{width:28px}nav{gap:16px;font-size:14px}nav .group,nav .rule{display:none}.hero{display:flex;align-items:start;flex-direction:column;padding:34px 0 28px}.hero h1{font-size:min(7.8vw,38px)}.cover{max-width:385px;margin:4px auto}.titlebar{gap:17px;flex-wrap:wrap}.tools{width:100%;justify-content:space-between}.row{grid-template-columns:1fr 70px 30px;gap:8px}.row a{grid-row:1;grid-column:1/4}.duration{justify-self:start}.filter{padding:5px 10px}.row a strong{font-size:19px}.foot{padding-top:25px}.foot .group{gap:14px}}
+/* 各版封面均由内嵌文字和矢量线稿排成。 */
+.fortune{--cover:#c03d28;--tone:#fff4dc;text-align:center;padding-top:7cqw}
+.fortune strong{font:900 18cqw/1 Georgia,"Times New Roman",serif;letter-spacing:-.065em;transform:scaleX(.91)}
+.fortune .issue{font:800 9cqw/1.3 var(--display);letter-spacing:.14em;padding:3cqw 0 3cqw 3cqw}
+.fortune .imprint{letter-spacing:.1em;font-size:5.9cqw}
+.letters{--cover:#143f37;--tone:#f7e2ac;text-align:center;padding:16cqw 5cqw 0 8cqw;background-image:repeating-linear-gradient(80deg,transparent 0 1px,#0001 1px 2px)}
+.letters .frame{position:absolute;inset:5cqw 4.5cqw 5cqw 7.5cqw;border:1px solid #d7be7ead;box-shadow:inset 0 0 0 2px #143f37,inset 0 0 0 2.5px #d7be7e99}
+.letters strong{font-size:19cqw;line-height:1.25;letter-spacing:.08em}
+.letters .subtitle{font:800 8.9cqw/1.6 var(--display);margin:3cqw 0}
+.letters .years{font:6.8cqw Georgia,serif;letter-spacing:.15em}
+.letters .art{width:58%;left:23%;bottom:23%}
+.letters .imprint{position:absolute;inset:auto 0 11.5% 3%;font:italic 7.3cqw/1.3 Georgia,serif}
+.lesson{--cover:#e8bc57;--tone:#211f1d;padding:13cqw 0 0 10cqw}
+.lesson strong{font:900 14.6cqw/1.3 var(--display);letter-spacing:.025em}
+.lesson .subtitle{font:italic 8.5cqw/1.6 Georgia,serif}
+.lesson .imprint{margin-top:6cqw;font:600 6.3cqw var(--sans);letter-spacing:.035em}
+.robot{--cover:#e3ecf6;--tone:#152e63;--paper:var(--cover);--paler:#d7e4f6;--pale:#b5cef5;--orange:#e75328;padding:11cqw 7cqw 0 11cqw}
+.robot .imprint{font:600 5cqw/1.2 var(--mono);letter-spacing:.03em;color:#2e518f}
+.robot strong{font-size:12.3cqw;line-height:1.27;letter-spacing:.01em;margin:5cqw 0}
+.robot .subtitle{font:700 8.5cqw/1.4 var(--display)}
+.robot .art{width:108%;left:-4%;color:#19458b;bottom:1.5%}
+.monograph{--cover:#244373;--tone:#f9f6e8;--print:#9ddae4;padding:12cqw 7cqw 0 11.5cqw}
+.vol-2{--cover:#135955;--print:#9fe1bb}
+.vol-3{--cover:#793940;--print:#ffca8b}
+.vol-4{--cover:#302a4d;--print:#c3b6fc}
+.monograph strong{font:500 21cqw/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.055em}
+.monograph .subtitle{margin-top:5cqw;font:650 9.3cqw/1.4 var(--display);text-wrap:balance;white-space:pre-line}
+.vol-2 .subtitle{text-wrap:wrap}
+.monograph .imprint{margin-top:3.6cqw;font-weight:450;letter-spacing:.035em}
+.monograph .art{color:var(--print);width:108%;left:-2%;bottom:-4%}
+.vol-3 .art,.vol-4 .art,.generic .art{width:94%;left:5%;bottom:1%}
+.generic{--cover:#dfdfcb;--tone:#242e28;--print:#455a49}
+.generic strong{font:800 11cqw/1.34 var(--display);text-wrap:balance;display:-webkit-box;-webkit-line-clamp:4;overflow:hidden;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.generic .imprint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#results:not(.shelves){border-top:1px solid var(--rule)}
+.row .source{font-size:12px;color:var(--blue);margin-top:6px;display:inline-block}
+.row .source:hover{text-decoration:underline}
+.row .row-title{overflow-wrap:anywhere}
+.row .row-heading{min-width:0}
+.row .category{display:block;overflow-wrap:anywhere;font:13px/1.6 var(--sans);margin-bottom:4px;color:var(--soft)}
+@media(max-width:1000px){#results.shelves{--aisle:24px;--edge:6px}.row{gap:15px}.search{width:225px}.tools{gap:16px}}
+@media(min-width:801px) and (max-height:880px){
+ header{height:68px}
+ #collection{margin-top:23px}
+ #collection>.titlebar{margin-bottom:23px}
+ #results.shelves{--book-size:clamp(147px,19.5vh,172px);row-gap:15px}
+ .shelf h2{margin-bottom:14px}
+}
+@media(max-width:800px){header{height:68px}.brand{gap:6px}.brandmark{width:28px}nav{gap:16px;font-size:14px}nav .group,nav .rule{display:none}#collection>.titlebar{gap:13px;flex-wrap:wrap}.tools{width:100%;justify-content:space-between}.search{flex:1;width:auto}.shelf.half{grid-column:1/-1}#results.shelves{--aisle:12px;--edge:4px}.shelf .tier{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:1fr 75px 30px;gap:8px}.row .row-heading{grid-row:1;grid-column:1/4}.duration{justify-self:start}.row a strong{font-size:19px}.foot{padding-top:25px}.foot .group{gap:14px}}
+@media(max-width:550px){.shell{width:93%}nav{gap:12px;font-size:13px}nav #about,.wordmark small{display:none}.wordmark{font-size:19px}.tools{gap:10px}.search{width:100px}.search kbd{display:none}.book{width:88%}#collection{margin-top:18px}#collection>.titlebar{margin-bottom:24px}}
+.row summary{cursor:pointer}.row details[open] summary{color:var(--blue)}
 </style>
 </head>
 <body>
@@ -120,33 +188,55 @@ dialog a{font-size:15px;color:var(--blue)}
 <symbol id="save" viewBox="0 0 24 24"><path d="M5.25 5a2 2 0 0 1 2-2h9.5a2 2 0 0 1 2 2v16L12 16.5 5.25 21Z"/></symbol>
 <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 6.3v6l3.8 2.2"/></symbol>
 <symbol id="ext" viewBox="0 0 24 24"><path d="M5.6 18.4 18.4 5.6m-10 0h10v10"/></symbol>
-</svg>
-<div class="mast"><header class="shell">
-<a class="brand" href="index.html" aria-label="格物译丛首页">
-<svg class="brandmark" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="m1 8 17.5 6v23L1 30.5zm38 0-17.5 6v23L39 30.5zM8 2l12 4 12-4v5l-12 4-12-4z"/><path stroke="var(--paper)" stroke-width="1.4" d="m6 15 8 2.8m-8 2 8 2.8M26 18l8-2.8m-8 7.6 8-2.8"/></svg>
-<span class="wordmark">格物译丛<small lang="en">Gewu Translations</small></span></a>
-<nav aria-label="网站导航">
-<a class="tab active" id="home" href="#library">文库</a>
-<a class="tab" id="saved" href="#saved">我的收藏</a>
-<a class="tab" id="annotations" href="#annotations">我的标注</a>
-<button id="about">关于</button>
-<span class="rule"></span>
-<div class="group"><a class="icon" href="https://github.com/xiaooai/native-papers" aria-label="GitHub 仓库" title="GitHub 仓库" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="21" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.8-.25.8-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.76.4-1.27.74-1.56-2.58-.29-5.3-1.29-5.3-5.74 0-1.27.46-2.31 1.2-3.12-.11-.29-.51-1.48.12-3.07 0 0 .98-.31 3.2 1.2a11.12 11.12 0 0 1 5.82 0c2.21-1.51 3.19-1.2 3.19-1.2.64 1.59.23 2.78.12 3.07.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.06.79 2.13v3.2c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg></a>
-<button type="button" class="icon" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="ico" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg></button></div>
-</nav></header></div>
-<main class="shell">
-<noscript><!--links--></noscript>
-<section class="hero" id="featured" aria-label="本期选读">
-<div>
-<div class="meta"><b>本期选读</b><span id="topic"></span><span class="point"></span><span id="read-time"></span></div>
-<h1><a id="heading"></a></h1>
-<p id="summary"></p>
-<div class="buttons">
-<a class="primary" id="start">开始阅读<svg class="ico" viewBox="0 0 24 24"><path d="M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
-<a class="secondary" id="original" target="_blank" rel="noopener">查看原文<svg class="ico"><use href="#ext"/></svg></a>
-</div></div>
-<a id="cover" class="cover" aria-label="阅读本期选读" tabindex="-1">
-<svg viewBox="0 0 540 362" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<symbol id="skyline" viewBox="0 0 200 164">
+ <defs>
+  <pattern id="windows" width="7" height="8" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="2.4" height="3.8" fill="#ffe4ac"/></pattern>
+  <pattern id="ribs" width="5" height="6" patternUnits="userSpaceOnUse"><path d="M1 0v6" stroke="#f3b473" stroke-width="1.8"/></pattern>
+ </defs>
+ <circle cx="114" cy="83" r="71" fill="#f9cb74"/>
+ <path fill="#e8905d" d="M0 77h16V60h6V49h13v9h9v23h13V64h10V43h11v18h9v16h61V52h9V42h14v40h9V68h20v96H0z"/>
+ <path fill="#24374a" d="M0 93l35-24 19 12v27l14-8 19 13 50-8v-6l21-17 17 8V60l25-27v131H0z"/>
+ <path fill="#ffe2a7" d="M0 93l35-24v95H0zm175-33 25-27v131h-25z"/>
+ <path fill="url(#ribs)" d="M35 69l19 12v70H35zm102 30 21-17v69h-21z"/>
+ <path fill="#19283a" d="M0 98l30-21v75H0zm180-36 20-20v122h-20z"/>
+ <path fill="url(#windows)" d="M0 98l30-21v75H0zm180-36 20-20v122h-20z"/>
+ <g fill="#1b2839">
+  <path d="M81 144V76l6-3V54l5-2V42l4-2V29l6-2V17l2-2 2-23 2 23 2 2v10l6 2v11l4 2v10l5 2v19l6 3v68z"/>
+  <path d="M0 126h24v-12h20v18h11V95h16v25h17v16h26v-18h19v-10h13v21h14v-9h7v-7h20v12h13v39H0z"/>
+ </g>
+ <path fill="#f5b86d" d="M104 28V17h1v104l-24 14V77l6-3V55l5-2V43l4-2V30z"/>
+ <path stroke="#172437" stroke-width="1.8" d="M100 35v85m-4-74v77m-4-65v65m-5-43v40m-3-39v37"/>
+ <path stroke="#d59051" stroke-width="1.5" d="M111 33v78m5-65v65m5-52v50m6-28v30"/>
+ <path fill="url(#windows)" d="M2 136h41v28H2zm54-36h15v60H56zm80 14h9v50h-9zm29 9h21v41h-21z"/>
+ <path d="M0 147h21v-12h39v13h13v-21h10v-6h9v-8h18v14h20v12h25v7h45v18H0z" fill="#101e30"/>
+ <path d="M27 151h26m-26 5h26m22-19h42m-42 5h42m-42 5h42m-42 5h42m-42 5h42m26-6h42" fill="none" stroke="#c66743" stroke-width="2"/>
+</symbol>
+<symbol id="envelope" viewBox="0 0 110 72" fill="none" stroke="currentColor">
+ <path d="M10 7h90v58H10zM11 8l44 32L99 8M10 65l35-32m20 0 35 32" stroke-width="1.2"/>
+ <path d="M14 12v48l27-26M96 12v48L69 34M17 9h76L55 36zM16 62l29-26m20 0 29 26" stroke-width=".6"/>
+ <path d="M20 58h70m-66-4h62m-58-4h54" opacity=".65" stroke-width=".65"/>
+ <circle cx="55" cy="39" r="11.8" fill="#143f37"/>
+ <circle cx="55" cy="39" r="9.2" stroke-width=".7"/>
+ <path d="M48 35h3.7m1.8 0H57m1 0h3m-12 0 3 9 3-8 2.6 8 3-9" stroke-linejoin="round" stroke-width="1.1"/>
+</symbol>
+<symbol id="go-board" viewBox="0 0 200 165">
+ <defs>
+  <pattern id="intersections" width="27" height="27" patternUnits="userSpaceOnUse"><path d="M0 27V0h27" fill="none" stroke="#342818" stroke-width="1.7"/></pattern>
+  <g id="black-stone"><circle cy="1.7" r="12.6" fill="#825d2f"/><circle r="12.5" fill="#222421"/><path d="M-9-2q2-7 9-7" stroke="#686051" fill="none" stroke-linecap="round"/></g>
+  <g id="white-stone"><circle cy="1.7" r="12.6" fill="#916634"/><circle r="12.3" fill="#fcf5e0"/><path d="M-9-2q2-7 9-7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+ </defs>
+ <g transform="translate(10 79) rotate(-20)">
+  <path d="M-81 0H243V180H-81z" fill="url(#intersections)" stroke="#352612" stroke-width=".75"/>
+  <circle cx="54" cy="54" r="2.3" fill="#27251d"/><circle cx="135" cy="54" r="2.3" fill="#27251d"/>
+  <use href="#white-stone" x="27" y="54"/><use href="#white-stone" x="54" y="81"/><use href="#white-stone" x="81" y="81"/>
+  <use href="#white-stone" x="81" y="54"/><use href="#black-stone" x="81" y="27"/><use href="#black-stone" x="108" y="27"/>
+  <use href="#black-stone" x="108" y="54"/><use href="#black-stone" x="108" y="81"/><use href="#white-stone" x="135" y="81"/>
+  <use href="#black-stone" x="162" y="27"/><use href="#white-stone" x="162" y="54"/><use href="#black-stone" x="189" y="54"/>
+  <use href="#black-stone" x="135" y="108"/><use href="#black-stone" x="162" y="108"/><use href="#white-stone" x="81" y="108"/>
+  <use href="#black-stone" y="81"/><use href="#white-stone" x="27" y="108"/>
+ </g>
+</symbol>
+<symbol id="mechanism" viewBox="0 0 540 362" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
 <defs>
 <pattern id="grid" width="52" height="24" patternUnits="userSpaceOnUse"><path d="m0 0 52 24M0 24 52 0" stroke-width=".68" opacity=".58"/></pattern>
 <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(26)"><path d="M0 0v4" stroke-width="1.4"/></pattern>
@@ -237,16 +327,38 @@ dialog a{font-size:15px;color:var(--blue)}
 <use href="#block" x="233" y="291"/><use href="#block" x="285" y="267"/><use href="#block" x="233" y="263"/>
 <path d="M145 194q12-37 51-34c41 3 44 31 40 68m-5-8 5 8 6-7" stroke="var(--orange)" stroke-width="1.8" stroke-dasharray="4 5"/>
 <g stroke-width="1" opacity=".8"><path d="m71 291 51 24 57-26M367 321h89m-89-4v8m89-8v8"/><path d="M379 318v6m12-6v6m12-6v6m12-6v6m12-6v6m12-6v6"/><use href="#tick" x="97" y="52"/><use href="#tick" x="267" y="335"/></g>
-</svg></a>
-</section>
-<section id="collection">
+</symbol>
+</svg>
+<div class="mast"><header class="shell">
+<a class="brand" href="index.html" aria-label="格物译丛首页">
+<svg class="brandmark" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="m1 8 17.5 6v23L1 30.5zm38 0-17.5 6v23L39 30.5zM8 2l12 4 12-4v5l-12 4-12-4z"/><path stroke="var(--paper)" stroke-width="1.4" d="m6 15 8 2.8m-8 2 8 2.8M26 18l8-2.8m-8 7.6 8-2.8"/></svg>
+<span class="wordmark">格物译丛<small lang="en">Gewu Translations</small></span></a>
+<nav aria-label="网站导航">
+<a class="tab active" id="home" href="#library">书架</a>
+<a class="tab" id="saved" href="#saved">我的收藏</a>
+<a class="tab" id="annotations" href="#annotations">我的标注</a>
+<button id="about">关于</button>
+<span class="rule"></span>
+<div class="group"><a class="icon" href="https://github.com/xiaooai/native-papers" aria-label="GitHub 仓库" title="GitHub 仓库" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="21" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.8-.25.8-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.76.4-1.27.74-1.56-2.58-.29-5.3-1.29-5.3-5.74 0-1.27.46-2.31 1.2-3.12-.11-.29-.51-1.48.12-3.07 0 0 .98-.31 3.2 1.2a11.12 11.12 0 0 1 5.82 0c2.21-1.51 3.19-1.2 3.19-1.2.64 1.59.23 2.78.12 3.07.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.06.79 2.13v3.2c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg></a>
+<button type="button" class="icon" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="ico" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg></button></div>
+</nav></header></div>
+<main class="shell">
+<noscript><!--links--></noscript>
+<section id="collection" aria-labelledby="section-title">
 <div class="titlebar">
-<div class="section-heading"><h2 id="section-title">全部文章</h2><span id="count" class="count" aria-live="polite"></span></div>
+<div class="section-heading">
+<h1><label class="pick"><span id="section-title">全部藏书</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+<select id="tags" aria-label="按领域或关键词筛选"><option value="">全部藏书</option></select></label></h1>
+<span id="count" class="count" aria-live="polite"></span>
+</div>
 <div class="tools">
-<label class="search"><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" id="search" placeholder="搜索标题、作者或关键词" aria-label="搜索标题、作者或关键词"><kbd>/</kbd></label>
-<label class="select"><select id="order" aria-label="文章排序"><option value="new">最新收录</option><option value="old">最早收录</option><option value="quick">用时最短</option></select><svg class="ico" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></label>
+<label class="search"><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" id="search" placeholder="搜书名、作者或关键词" aria-label="搜书名、作者或关键词"><kbd>/</kbd></label>
+<label class="select"><select id="order" aria-label="排序方式"><option value="shelf">按分类</option><option value="new">最新收录</option><option value="old">最早收录</option><option value="quick">用时最短</option></select><svg class="ico" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></label>
+<div class="view" role="group" aria-label="显示方式">
+<button class="icon" type="button" id="shelf-view" aria-label="书架视图" title="书架视图"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+<button class="icon" type="button" id="list-view" aria-label="列表视图" title="列表视图"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1" stroke-width="2"/></svg></button>
+</div>
 </div></div>
-<div id="tags" aria-label="主题筛选"></div>
 <div id="results"></div>
 <div id="none" hidden><p></p><button type="button"></button></div>
 </section>
@@ -260,20 +372,17 @@ dialog a{font-size:15px;color:var(--blue)}
 </footer>
 <dialog id="information">
 <div class="titlebar"><h2>关于格物译丛</h2><button aria-label="关闭" class="close">×</button></div>
-<p>希望你可以用最熟悉的语言，读完那些值得反复琢磨的论文和技术文章。</p>
-<p>这里收录由 AI 辅助翻译的中文论文和文章。作者姓名、图表内容和参考文献沿用原文，图注和表注译成中文。文中的“我们”指原作者，研究观点与实验结论也来自原文。遇到疑问，可以从译文跳转核对。</p>
+<p>格物译丛收录值得反复阅读的论文、长文、书信和杂志。点击书封开始阅读，切到列表可以查看英文标题、作者和原文链接。</p>
+<p>译文由 AI 辅助完成。作者姓名、图表内容和参考文献沿用原文，图注和表注译成中文。文中的“我们”指原作者，研究观点与实验结论也来自原文。遇到疑问，可以从译文跳转核对。</p>
 <p>选中文字可高亮或写批注，点击已标注的文字可编辑或删除。收藏和标注只保存在当前浏览器。换设备或清除网站数据前，请在文章顶部的「标注」里导出备份。</p>
 <p>若发现错译、署名遗漏或有版权方面的意见，欢迎与维护者联系。</p>
 <a href="https://github.com/xiaooai/native-papers/issues" rel="noopener" target="_blank">在 GitHub 上反馈 ↗</a>
 </dialog>
-<script id="catalog" type="application/json"><!--catalog-->[{"title":"苦涩的教训","original":"The Bitter Lesson","author":"Rich Sutton","summary":"从国际象棋、围棋到语音识别和计算机视觉，Rich Sutton 回顾了人工智能研究的 70 年。为什么最能用好算力的通用方法，最终总能胜出？","url":"articles/the-bitter-lesson.html","date":"2026-12-16","tags":["人工智能","机器学习","搜索"],"source":"https://www.cs.utexas.edu/~eunsol/courses/data/bitter_lesson.pdf","minutes":6,"featured":false},{"title":"GPT-4 技术报告","original":"GPT-4 Technical Report","author":"OpenAI","summary":"GPT-4 能同时读图和理解文字。报告介绍如何在训练前预测模型表现，并用考试、学术基准和视觉任务评测它的能力。附 GPT-4 系统卡。","url":"articles/gpt-4.html","date":"2026-12-16","tags":["GPT 系列","语言模型","多模态"],"source":"https://arxiv.org/pdf/2303.08774v6","minutes":90,"featured":false},{"title":"GPT-3 · 语言模型是少样本学习者","original":"Language Models are Few-Shot Learners","author":"Tom B. Brown · Benjamin Mann · Nick Ryder · Melanie Subbiah · Jared Kaplan · Prafulla Dhariwal · Arvind Neelakantan · Pranav Shyam · Girish Sastry · Amanda Askell · Sandhini Agarwal · Ariel Herbert-Voss · Gretchen Krueger · Tom Henighan · Rewon Child · Aditya Ramesh · Daniel M. Ziegler · Jeffrey Wu · Clemens Winter · Christopher Hesse · Mark Chen · Eric Sigler · Mateusz Litwin · Scott Gray · Benjamin Chess · Jack Clark · Christopher Berner · Sam McCandlish · Alec Radford · Ilya Sutskever · Dario Amodei","summary":"给出一段指令和几个示例，模型就能学会一项新任务吗？这篇论文用 8 种规模的模型考察上下文学习，最大的 GPT-3 有 1750 亿个参数。","url":"articles/gpt-3.html","date":"2026-12-16","tags":["GPT 系列","语言模型","上下文学习"],"source":"https://arxiv.org/pdf/2005.14165v4","minutes":110,"featured":false},{"title":"GPT-2 · 语言模型是无监督的多任务学习者","original":"Language Models are Unsupervised Multitask Learners","author":"Alec Radford · Jeffrey Wu · Rewon Child · David Luan · Dario Amodei · Ilya Sutskever","summary":"只在网页文本上学习预测下一个词，模型能学会多少种任务？研究者用 WebText 训练 GPT-2，考察它在阅读理解、翻译、问答等任务上的零样本表现。","url":"articles/gpt-2.html","date":"2026-12-16","tags":["GPT 系列","语言模型","多任务学习"],"source":"https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf","minutes":30,"featured":false},{"title":"GPT-1 · 通过生成式预训练提升语言理解能力","original":"Improving Language Understanding by Generative Pre-Training","author":"Alec Radford · Karthik Narasimhan · Tim Salimans · Ilya Sutskever","summary":"先让模型从大量无标注文本中学习，再用少量标注数据微调，同一个 Transformer 就可以做问答、判断文本蕴含关系和评估语义相似度。","url":"articles/gpt-1.html","date":"2026-12-16","tags":["GPT 系列","语言模型","预训练"],"source":"https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf","minutes":18,"featured":false},{"title":"经验时扩展与机器人学“后权重”时代的曙光","original":"Experience-time Scaling and the Dawn of Post-weight Robotics","author":"","summary":"模型权重不变，机器人能靠练习学会什么？Astra 把 400 万次动作中积累的经验写进代码，让下一次抓取更稳、交接更准。","url":"articles/experience-time-scaling.html","date":"2026-12-16","tags":["机器人学","强化学习","具身智能"],"source":"https://experience-time-scaling.github.io/","minutes":43,"featured":true}]<!--/catalog--></script>
+<script id="catalog" type="application/json"><!--catalog-->[{"title":"《财富》美国版 · 2026 年 12 月 / 2027 年 1 月合刊","original":"Fortune US · December 2026 / January 2027","author":"Beatrice Nolan · Jeremy Kahn · Emily Forlini · Alyson Shontell · Vivienne Walt · Andrew Nusca · Alexei Oreskovic · Allie Garfinkle · Nick Lichtenberg · Emma Hinchliffe · Catherina Gioino · Adam Erace · Ruth Umoh · Shawn Tully · Sydney Lake · Morgan Chittum · Jeff John Roberts · Phil Wahba · Scott DeCarlo · Sam Forsdick","summary":"从黄仁勋和英伟达到脑机接口与 AI 伦理，再到 Kalshi、Verizon 和 SpaceX 的人物故事。另收录 2027 年投资指南、ETF、全球最佳职场与旅行专栏。","url":"articles/fortune-us-2026-12-2027-01.html","date":"2026-12-18","tags":["商业","杂志","人工智能","投资","财富","Fortune"],"category":"商业与投资","source":"","minutes":198,"featured":false},{"title":"巴菲特致合伙人与股东的信（1957—1983）","original":"Warren Buffett Through the Years · Partnership and Shareholder Letters","author":"Warren Buffett 等","summary":"从合伙企业到伯克希尔·哈撒韦，巴菲特怎样判断一笔投资是否划算？读他写给合伙人与股东的信，看他如何解释业绩、承认失误，并区分好生意与好买卖。","url":"articles/buffett-letters.html","date":"2026-12-17","tags":["价值投资","巴菲特","股东信","商业"],"category":"商业与投资","source":"","minutes":599,"featured":false},{"title":"苦涩的教训","original":"The Bitter Lesson","author":"Rich Sutton","summary":"从国际象棋、围棋到语音识别和计算机视觉，Rich Sutton 回顾了人工智能研究的 70 年。为什么最能用好算力的通用方法，最终总能胜出？","url":"articles/the-bitter-lesson.html","date":"2026-12-16","tags":["人工智能","机器学习","搜索"],"category":"机器学习与机器人","source":"https://www.cs.utexas.edu/~eunsol/courses/data/bitter_lesson.pdf","minutes":6,"featured":false},{"title":"GPT-4 技术报告","original":"GPT-4 Technical Report","author":"OpenAI","summary":"GPT-4 能同时读图和理解文字。报告介绍如何在训练前预测模型表现，并用考试、学术基准和视觉任务评测它的能力。附 GPT-4 系统卡。","url":"articles/gpt-4.html","date":"2026-12-16","tags":["GPT 系列","语言模型","多模态"],"category":"大语言模型","source":"https://arxiv.org/pdf/2303.08774v6","minutes":90,"featured":false},{"title":"GPT-3 · 语言模型是少样本学习者","original":"Language Models are Few-Shot Learners","author":"Tom B. Brown · Benjamin Mann · Nick Ryder · Melanie Subbiah · Jared Kaplan · Prafulla Dhariwal · Arvind Neelakantan · Pranav Shyam · Girish Sastry · Amanda Askell · Sandhini Agarwal · Ariel Herbert-Voss · Gretchen Krueger · Tom Henighan · Rewon Child · Aditya Ramesh · Daniel M. Ziegler · Jeffrey Wu · Clemens Winter · Christopher Hesse · Mark Chen · Eric Sigler · Mateusz Litwin · Scott Gray · Benjamin Chess · Jack Clark · Christopher Berner · Sam McCandlish · Alec Radford · Ilya Sutskever · Dario Amodei","summary":"给出一段指令和几个示例，模型就能学会一项新任务吗？这篇论文用 8 种规模的模型考察上下文学习，最大的 GPT-3 有 1750 亿个参数。","url":"articles/gpt-3.html","date":"2026-12-16","tags":["GPT 系列","语言模型","上下文学习"],"category":"大语言模型","source":"https://arxiv.org/pdf/2005.14165v4","minutes":110,"featured":false},{"title":"GPT-2 · 语言模型是无监督的多任务学习者","original":"Language Models are Unsupervised Multitask Learners","author":"Alec Radford · Jeffrey Wu · Rewon Child · David Luan · Dario Amodei · Ilya Sutskever","summary":"只在网页文本上学习预测下一个词，模型能学会多少种任务？研究者用 WebText 训练 GPT-2，考察它在阅读理解、翻译、问答等任务上的零样本表现。","url":"articles/gpt-2.html","date":"2026-12-16","tags":["GPT 系列","语言模型","多任务学习"],"category":"大语言模型","source":"https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf","minutes":30,"featured":false},{"title":"GPT-1 · 通过生成式预训练提升语言理解能力","original":"Improving Language Understanding by Generative Pre-Training","author":"Alec Radford · Karthik Narasimhan · Tim Salimans · Ilya Sutskever","summary":"先让模型从大量无标注文本中学习，再用少量标注数据微调，同一个 Transformer 就可以做问答、判断文本蕴含关系和评估语义相似度。","url":"articles/gpt-1.html","date":"2026-12-16","tags":["GPT 系列","语言模型","预训练"],"category":"大语言模型","source":"https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf","minutes":18,"featured":false},{"title":"经验时扩展与机器人学“后权重”时代的曙光","original":"Experience-time Scaling and the Dawn of Post-weight Robotics","author":"","summary":"模型权重不变，机器人能靠练习学会什么？Astra 把 400 万次动作中积累的经验写进代码，让下一次抓取更稳、交接更准。","url":"articles/experience-time-scaling.html","date":"2026-12-16","tags":["机器人学","强化学习","具身智能"],"category":"机器学习与机器人","source":"https://experience-time-scaling.github.io/","minutes":43,"featured":true}]<!--/catalog--></script>
 <script>
 const $ = s => document.querySelector(s);
 const data = JSON.parse($('#catalog').textContent.replace('<!--catalog-->','').replace('<!--/catalog-->',''));
-const selected = data.find(a => a.featured) || data[0];
 const storageKey = 'native-papers.saved';
-const tags = [...new Set(data.flatMap(a => a.tags))];
-let topic = '';
 function loadSaved() {
   try {return new Set(JSON.parse(localStorage.getItem(storageKey) || '[]'))}
   catch {return new Set()}
@@ -294,45 +403,146 @@ function icon(id) {
   svg.append(use);
   return svg;
 }
-if (selected) {
-  $('#topic').textContent = selected.tags[0] || '中文译文';
-  $('#read-time').textContent = '约 '+ selected.minutes +' 分钟';
-  $('#summary').textContent = selected.summary;
-  $('#heading').textContent = selected.title;
-  for (const id of ['#start','#cover','#heading']) $(id).href = selected.url;
-  if (selected.source) $('#original').href = selected.source;
-  else $('#original').hidden = true;
-}
-function row(a) {
-  const item = el('article','','row');
-  const date = el('time',a.date.replaceAll('-','.'));
-  date.dateTime = a.date;
-  const link = el('a');
-  link.href = a.url;
-  link.append(el('strong',a.title));
-  if (a.original) link.append(el('span',a.original,'sub'));
-  if (a.author) {
-    const names = a.author.split(' · ');
-    const byline = el('span',names.length>6 ? names.slice(0,3).join(' · ')+' 等 '+names.length+' 位作者' : a.author,'byline');
-    if (names.length>6) byline.title = a.author;
-    link.append(byline);
-  }
-  const minutes = el('span','','duration');
-  minutes.append(icon('clock'),a.minutes+' 分钟');
-  const star = el('button','','bookmark icon');
+function bookmark(a) {
+  const star=el('button','','bookmark icon');
   star.append(icon('save'));
-  function sync() {
+  function sync(){
     star.setAttribute('aria-pressed',String(saved.has(a.url)));
-    star.title = saved.has(a.url) ? '取消收藏' : '收藏文章';
+    star.title=saved.has(a.url)?'取消收藏':'收藏';
     star.setAttribute('aria-label',star.title+' · '+a.title);
   }
   sync();
-  star.onclick = () => {
-    if (saved.has(a.url)) saved.delete(a.url); else saved.add(a.url);
-    try {localStorage.setItem(storageKey,JSON.stringify([...saved]))} catch {}
-    if (location.hash==='#saved') refresh(); else sync();
+  star.onclick=()=>{
+    if(saved.has(a.url))saved.delete(a.url);else saved.add(a.url);
+    try{localStorage.setItem(storageKey,JSON.stringify([...saved]))}catch{}
+    if(location.hash==='#saved')refresh();else sync();
   };
-  item.append(date,link,minutes,star);
+  return star;
+}
+function duration(a){
+  const minutes=el('span','','duration');
+  const h=Math.floor(a.minutes/60),m=a.minutes%60;
+  minutes.append(icon('clock'),h>0?h+' 小时'+(m?' '+m+' 分':''):m+' 分钟');
+  minutes.title='预计阅读 '+a.minutes+' 分钟';
+  return minutes;
+}
+function row(a) {
+  const item=el('article','','row');
+  const meta=el('div');
+  const date=el('time',a.date.replaceAll('-','.'));
+  date.dateTime=a.date;
+  meta.append(el('span',a.category,'category'),date);
+  const heading=el('div','','row-heading');
+  const link=el('a','','row-title');
+  link.href=a.url;
+  link.append(el('strong',a.title));
+  if(a.original)link.append(el('span',a.original,'sub'));
+  heading.append(link);
+  if(a.author){
+    const names=a.author.split(' · ');
+    const byline=el('div','','byline');
+    if(names.length>6){
+      const more=el('details');
+      more.append(el('summary',names.slice(0,3).join(' · ')+' 等 '+names.length+' 位作者'),el('span',a.author));
+      byline.append(more);
+    }else byline.textContent=a.author;
+    heading.append(byline);
+  }
+  if(a.source){
+    const source=el('a','查看原文 ↗','source');
+    source.href=a.source;source.target='_blank';source.rel='noopener';
+    heading.append(source);
+  }
+  item.append(meta,heading,duration(a),bookmark(a));
+  return item;
+}
+// 各卷以不同的曲线排印。直接生成线稿，缩放时保留细节。
+function lineArt(n){
+  const ns='http://www.w3.org/2000/svg';
+  const art=document.createElementNS(ns,'svg');
+  art.setAttribute('viewBox','0 0 200 129');
+  art.setAttribute('class','art');
+  art.setAttribute('aria-hidden','true');
+  art.setAttribute('fill','none');
+  art.setAttribute('stroke','currentColor');
+  art.setAttribute('stroke-width','.86');
+  for(let i=0;i<32;i++){
+    const u=i/31;
+    const path=document.createElementNS(ns,'path');
+    let d='';
+    if(n===1){
+      d='M-4 '+(116-57*u)+' C54 '+(126-13*u)+' 77 '+(-83+169*u)+' 126 '+(56+18*u)+' S183 '+(48-40*u)+' 207 '+(54+60*u);
+    }else if(n===2){
+      d='M-10 '+(120-92*u)+' Q17 '+(2-6*u)+' 63 '+(54+60*u)+' T155 '+(62-44*u)+' Q178 '+(5+40*u)+' 215 '+(80+38*u);
+    }else{
+      const t=u*Math.PI;
+      const x=n===3?100+47*Math.cos(t*2):102+10*Math.sin(4*t);
+      const y=n===3?67+25*Math.sin(t*2):70+9*Math.cos(4*t);
+      const rx=n===3?38:74,ry=n===3?24:28;
+      d='M'+(-rx)+' 0a'+rx+' '+ry+' 0 1 0 '+rx*2+' 0a'+rx+' '+ry+' 0 1 0 '+(-rx*2)+' 0';
+      path.setAttribute('transform','translate('+x+' '+y+') rotate('+(n===3?u*180:u*148-72)+')');
+    }
+    path.setAttribute('d',d);art.append(path);
+  }
+  return art;
+}
+function jacket(a){
+  const cover=el('a','','jacket');
+  cover.href=a.url;
+  cover.setAttribute('aria-label',a.title);
+  cover.title=[a.title,a.summary].filter(Boolean).join('\n');
+  function art(id,w,h){
+    const svg=icon(id);
+    svg.setAttribute('class','art');
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);
+    cover.append(svg);
+  }
+  const text=(s,cls)=>cover.append(el('span',s,cls));
+  const title=s=>cover.append(el('strong',s));
+  const subtitle=s=>text(s,'subtitle');
+  const imprint=s=>text(s,'imprint');
+  const names=a.author.split(' · ');
+  const author=names[0]+(names.length>1?' 等':'');
+  switch(a.url){
+    case 'articles/fortune-us-2026-12-2027-01.html':
+      cover.classList.add('fortune');
+      title('FORTUNE');text('财富 · 美国版','issue');
+      imprint('2026.12 — 2027.01');art('skyline',200,164);
+      break;
+    case 'articles/buffett-letters.html':
+      cover.classList.add('letters');
+      text('','frame');title('巴菲特');subtitle('致合伙人与股东的信');
+      text('1957 — 1983','years');imprint('Warren Buffett');art('envelope',110,72);
+      break;
+    case 'articles/the-bitter-lesson.html':
+      cover.classList.add('lesson');
+      title(a.title);subtitle(a.original);imprint(author);art('go-board',200,165);
+      break;
+    case 'articles/experience-time-scaling.html':
+      cover.classList.add('robot');
+      imprint('EXPERIENCE-TIME SCALING');title('经验时扩展');subtitle('与机器人学“后权重”时代的曙光');
+      art('mechanism',540,362);
+      break;
+    default:{
+      const volume=/^GPT-([1-4])\s*·?\s*(.+)$/u.exec(a.title);
+      cover.classList.add('monograph');
+      if(volume){
+        const n=Number(volume[1]);
+        cover.classList.add('vol-'+n);
+        title('GPT-'+n);subtitle(volume[2].replace('是少样本','是\n少样本'));imprint(author);cover.append(lineArt(n));
+      }else{
+        cover.classList.add('generic');
+        title(a.title);imprint(author||a.category);cover.append(lineArt(1+a.title.length%4));
+      }
+    }
+  }
+  return cover;
+}
+function book(a){
+  const item=el('article','','book');
+  const meta=el('div','','book-meta');
+  meta.append(duration(a),bookmark(a));
+  item.append(jacket(a),meta);
   return item;
 }
 function readAnnotations(){
@@ -361,63 +571,121 @@ function annotationRow({article,n}){
   if(n.body)item.append(el('div',n.body,'opinion'));
   return item;
 }
-function refresh() {
-  const onlySaved = location.hash==='#saved';
-  const onlyNotes = location.hash==='#annotations';
-  $('#home').classList.toggle('active',!onlySaved&&!onlyNotes);
-  $('#saved').classList.toggle('active',onlySaved);
-  $('#annotations').classList.toggle('active',onlyNotes);
-  $('#featured').hidden = onlySaved || onlyNotes || !selected;
-  $('#section-title').textContent = onlyNotes?'我的标注':onlySaved?'我的收藏':'全部文章';
-  $('.select').hidden=onlyNotes;
-  $('#search').placeholder=onlyNotes?'搜索摘录、批注或文章':'搜索标题、作者或关键词';
-  $('#search').setAttribute('aria-label',$('#search').placeholder);
-  const query = $('#search').value.trim().toLocaleLowerCase()
-    .replace(/\bgpt[\s‑–-]*(\d+)\b/g,'gpt-$1').split(/\s+/);
-  for (const t of $('#tags').children) {
-    t.classList.toggle('active',t.value===topic);
-    t.setAttribute('aria-pressed',String(t.value===topic));
+const narrow=matchMedia('(max-width:800px)');
+const filter=$('#tags'),search=$('#search'),order=$('#order');
+let view='shelf';
+try{if(localStorage.getItem('native-papers.view')==='list')view='list'}catch{}
+function choices(label,kind,values){
+  const group=el('optgroup');
+  group.label=label;
+  for(const value of new Set(values))group.append(new Option(value,kind+value));
+  filter.append(group);
+}
+choices('按领域','category:',data.map(a=>a.category));
+choices('按关键词','tag:',data.flatMap(a=>a.tags));
+
+function groupsFor(hits){
+  if(order.value!=='shelf')return [['',hits]];
+  const groups=new Map();
+  for(const a of hits){
+    if(!groups.has(a.category))groups.set(a.category,[]);
+    groups.get(a.category).push(a);
   }
+  // 同一天收录的系列按卷号排列。
+  for(const books of groups.values()){
+    books.sort((a,b)=>b.date.localeCompare(a.date)||Number(b.featured)-Number(a.featured)||a.title.localeCompare(b.title,'zh-CN',{numeric:true}));
+  }
+  return [...groups];
+}
+function shelves(groups){
+  const fragment=document.createDocumentFragment();
+  let pair=false;
+  for(const [i,[name,books]] of groups.entries()){
+    const section=el('section','','shelf');
+    const next=groups[i+1]?.[1];
+    const first=!pair&&!narrow.matches&&books.length<=2&&next&&next.length<=2;
+    const half=pair||first;
+    if(half)section.classList.add('half');
+    pair=first;
+    if(name&&filter.value!=='category:'+name){
+      const heading=el('h2'),button=el('button',name);
+      button.title='只看「'+name+'」';
+      button.onclick=()=>{filter.value='category:'+name;refresh();scrollTo(0,0)};
+      heading.append(button,el('span',books.length+' 册','quantity'));
+      section.append(heading);
+    }
+    const size=half||narrow.matches?2:4;
+    for(let start=0;start<books.length;start+=size){
+      const tier=el('div','','tier');
+      tier.append(...books.slice(start,start+size).map(book));
+      section.append(tier);
+    }
+    fragment.append(section);
+  }
+  return fragment;
+}
+function words(text){
+  return text.toLocaleLowerCase().replace(/\bgpt[\s‑–-]*(\d+)\b/g,'gpt-$1');
+}
+function refresh(){
+  const onlySaved=location.hash==='#saved',onlyNotes=location.hash==='#annotations';
+  for(const link of document.querySelectorAll('nav .tab')){
+    const active=link.id===(onlyNotes?'annotations':onlySaved?'saved':'home');
+    link.classList.toggle('active',active);
+    if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+  }
+  const label=onlyNotes?'我的标注':onlySaved?'我的收藏':'全部藏书';
+  filter.options[0].text=label;
+  $('#section-title').textContent=filter.selectedOptions[0].text;
+  $('.select').hidden=$('.view').hidden=onlyNotes;
+  for(const v of ['shelf','list'])$('#'+v+'-view').setAttribute('aria-pressed',String(view===v));
+  search.placeholder=onlyNotes?'搜索摘录、批注或文章':'搜书名、作者或关键词';
+  search.setAttribute('aria-label',search.placeholder);
+  const query=words(search.value.trim()).split(/\s+/);
+  function match(a,content){
+    const option=filter.value;
+    if(option.startsWith('category:')&&a.category!==option.slice(9))return false;
+    if(option.startsWith('tag:')&&!a.tags.includes(option.slice(4)))return false;
+    const keys=words([a.title,a.original,a.author,a.category,...a.tags,content].join(' '));
+    return query.every(q=>keys.includes(q));
+  }
+  let found,empty,emptyMessage;
+  const results=$('#results');
+  results.classList.toggle('shelves',!onlyNotes&&view==='shelf');
   if(onlyNotes){
     const all=readAnnotations();
-    const found=all.filter(({article,n})=>{
-      if(topic&&!article.tags.includes(topic))return false;
-      const keys=[article.title,article.original,article.author,...article.tags,n.quote,n.body].join(' ').toLocaleLowerCase();
-      return query.every(q=>keys.includes(q));
-    });
-    $('#count').textContent=found.length;
-    $('#results').replaceChildren(...found.map(annotationRow));
-    $('#none').hidden=found.length>0;
-    $('#none p').textContent=all.length?'没有找到匹配的标注。':'还没有标注。打开文章，选中文字即可高亮或写批注。标注只保存在当前浏览器。';
-    $('#none button').textContent=all.length?'清除筛选':'返回文库 →';
-    $('#none button').onclick=()=>{if(all.length)reset();else location.hash='library'};
-    return;
+    found=all.filter(({article,n})=>match(article,n.quote+' '+n.body));
+    empty=all.length===0;
+    emptyMessage='还没有标注。打开文章，选中文字即可高亮或写批注。标注只保存在当前浏览器。';
+    results.replaceChildren(...found.map(annotationRow));
+  }else{
+    const all=onlySaved?data.filter(a=>saved.has(a.url)):data;
+    found=all.filter(a=>match(a,a.summary));
+    if(order.value==='old')found.reverse();
+    if(order.value==='quick')found.sort((a,b)=>a.minutes-b.minutes);
+    const groups=groupsFor(found);
+    if(view==='shelf')results.replaceChildren(shelves(groups));
+    else results.replaceChildren(...groups.flatMap(([,books])=>books.map(row)));
+    empty=all.length===0;
+    emptyMessage='还没有收藏。点击书签，就可以把想读的文章放在这里。';
   }
-  const hits = data.filter(a => {
-    if (onlySaved && !saved.has(a.url)) return false;
-    if (topic && !a.tags.includes(topic)) return false;
-    const keys = [a.title,a.original,a.author,a.summary,...a.tags].join(' ').toLocaleLowerCase();
-    return query.every(q=>keys.includes(q));
-  });
-  if ($('#order').value==='old') hits.reverse();
-  if ($('#order').value==='quick') hits.sort((a,b)=>a.minutes-b.minutes);
-  $('#count').textContent = hits.length;
-  $('#results').replaceChildren(...hits.map(row));
-  $('#none').hidden = hits.length>0;
-  const empty = onlySaved && !data.some(a=>saved.has(a.url));
-  $('#none p').textContent = empty?'还没有收藏。在文章右侧点击书签，即可留到以后读。':'没有找到匹配的文章。';
-  $('#none button').textContent = empty?'返回文库 →':'清除筛选';
-  $('#none button').onclick = () => {if (empty) location.hash='library'; else reset()};
+  $('#count').textContent=found.length+(onlyNotes?' 条':' 册');
+  $('#none').hidden=found.length>0;
+  $('#none p').textContent=empty?emptyMessage:onlyNotes?'没有找到匹配的标注。':'没有找到匹配的藏书。';
+  $('#none button').textContent=empty?'返回书架 →':'清除筛选';
+  $('#none button').onclick=()=>{if(empty)location.hash='library';else reset()};
 }
-for (const tag of ['', ...tags]) {
-  const b=el('button',tag||'全部','filter');
-  b.value=tag;
-  b.onclick=()=>{topic=tag;refresh()};
-  $('#tags').append(b);
-}
-function reset(){topic='';$('#search').value='';refresh()}
-$('#order').onchange=refresh;
-$('#search').oninput=refresh;
+function reset(){filter.value='';search.value='';refresh()}
+for(const v of ['shelf','list'])$('#'+v+'-view').onclick=()=>{
+  view=v;
+  try{localStorage.setItem('native-papers.view',view)}catch{}
+  refresh();
+};
+narrow.addEventListener('change',refresh);
+filter.onchange=order.onchange=search.oninput=refresh;
+for(const tab of document.querySelectorAll('nav .tab'))tab.onclick=e=>{
+  if(tab.classList.contains('active')){e.preventDefault();reset();scrollTo(0,0)}
+};
 window.addEventListener('hashchange',()=>{reset();scrollTo(0,0)});
 window.addEventListener('pageshow',()=>{saved=loadSaved();refresh()});
 window.addEventListener('storage',()=>{saved=loadSaved();refresh()});

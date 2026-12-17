@@ -96,6 +96,7 @@ def metadata(path, html):
         'url': 'articles/' + quote(path.name),
         'date': published,
         'tags': list(dict.fromkeys(tags)),
+        'category': meta.get('category') or (tags[0] if tags else '综合'),
         'source': source,
         'minutes': max(1, math.ceil(count / 390)),
         'featured': meta.get('featured') == 'true',
@@ -147,7 +148,7 @@ def with_annotations(html, url):
 def rss(entries):
     rss = ET.Element('rss', version='2.0')
     channel = ET.SubElement(rss, 'channel')
-    for key, value in [('title', NAME), ('link', SITE), ('description', '经典论文与技术长文的中文译本'), ('language', 'zh-CN')]:
+    for key, value in [('title', NAME), ('link', SITE), ('description', '论文、长文、书信与杂志的中文译本'), ('language', 'zh-CN')]:
         ET.SubElement(channel, key).text = value
     for entry in entries[:30]:
         item = ET.SubElement(channel, 'item')

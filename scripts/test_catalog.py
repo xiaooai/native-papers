@@ -17,7 +17,15 @@ class Catalog(unittest.TestCase):
         self.assertEqual(a['summary'], '第一段')
         self.assertIn('%20', a['url'])
         self.assertEqual(a['tags'], ['机器学习', '机器人学'])
+        self.assertEqual(a['category'], '机器学习')
         self.assertEqual(ET.fromstring(publish.rss([a])).findtext('./channel/item/title'), a['title'])
+
+    def test_shelf(self):
+        raw = '''<title>一期杂志</title><meta name="date" content="2026-12-16">
+        <meta name="category" content=" 商业与投资 "><meta name="keywords" content="杂志,人工智能">'''
+        a = publish.metadata(Path('issue.html'), raw)
+        self.assertEqual(a['category'], '商业与投资')
+        self.assertEqual(a['tags'], ['杂志', '人工智能'])
 
     def test_plain_html(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -25,6 +33,7 @@ class Catalog(unittest.TestCase):
             p.write_text('<h1>标题</h1><p>无需配置</p>', encoding='utf-8')
             a = publish.metadata(p, p.read_text(encoding='utf-8'))
             self.assertEqual((a['title'], a['author'], a['summary']), ('标题', '', '无需配置'))
+            self.assertEqual(a['category'], '综合')
             self.assertEqual(publish.metadata(p, '<p>仅有正文</p>')['title'], p.stem)
 
     def test_invalid_source(self):
