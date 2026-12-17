@@ -36,6 +36,7 @@ try{
  let d=document.documentElement,theme=localStorage.getItem('native-papers.theme'),size=Number(localStorage.getItem('ets.size'));
  if(theme==='dark'||theme==='light')d.dataset.theme=theme;
  if(size>=12&&size<=25)d.style.setProperty('--size',size+'px');
+ if(localStorage.getItem('native-papers.toc')==='collapsed')d.classList.add('collapsed');
 }catch(e){}
 </script>
 <style>
@@ -81,16 +82,24 @@ h1{font-family:var(--serif);font-size:clamp(32px,4.5vw,48px);line-height:1.32;fo
 p{margin:.72em 0;text-align:justify;text-wrap:wrap;hanging-punctuation:allow-end}
 .footline{margin:4em 0 0;border-top:1px solid var(--rule);padding-top:22px;display:flex;justify-content:space-between;font:500 14px/1.5 var(--sans)}
 .footline a{text-decoration:none}
-#toc{position:fixed;z-index:6;top:var(--top);left:max(16px,50% - 666px);width:244px;bottom:0;overflow:auto;padding:26px 10px 44px 4px;background:var(--bg);scrollbar-width:thin;scrollbar-color:var(--rule) transparent;overscroll-behavior:contain}
+#toc{position:fixed;z-index:6;top:var(--top);left:var(--toc-left);width:var(--toc-width);bottom:0;overflow:auto;overflow-wrap:anywhere;padding:26px 10px 44px 4px;background:var(--bg);scrollbar-width:thin;scrollbar-color:var(--rule) transparent;overscroll-behavior:contain}
 #toc .head{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);letter-spacing:.15em;padding:0 12px 8px}
-#toc a{display:block;text-decoration:none;font-size:14px;line-height:1.55;padding:6px 9px 6px 12px;border-radius:5px}
+#toc a{display:block;text-decoration:none;text-wrap:balance;font-size:14px;line-height:1.55;padding:6px 9px 6px 12px;border-radius:5px}
 #toc a.part{font-weight:500;color:var(--fg);margin-top:5px}
 #toc .part span{color:var(--accent);margin-right:.55em;font-variant-numeric:tabular-nums}
 #toc a:hover,#toc a.on{background:var(--light);color:var(--accent)}
 #toc .close{display:none}
 #veil{display:none}
-@media(min-width:1330px){.collapsed #toc{display:none}}
-@media(max-width:1329px){
+@media screen and (min-width:600px){
+ :root{--toc-left:max(8px,50% - 666px);--toc-width:clamp(168px,22vw,268px)}
+ .collapsed #toc{display:none}
+ html:not(.collapsed) main{
+  --start:calc(var(--toc-left) + var(--toc-width) + clamp(12px,1.5vw,20px));
+  width:min(var(--width),100% - var(--start) - var(--edge));
+  margin-left:max(var(--start),(100% - var(--width)) / 2)
+ }
+}
+@media(width < 600px){
  #toc{top:0;left:0;width:min(335px,87vw);z-index:12;padding:12px 15px 64px;visibility:hidden}
  #toc a.part{font-size:15px}
  #toc .close{display:block;width:40px;height:40px;font-size:25px}
@@ -135,7 +144,6 @@ h1{font-size:clamp(34px,3.45vw,46px);margin:.32em 0 .2em;letter-spacing:.015em}
 #toc .part{padding-block:5px;font-weight:400;display:grid;grid-template-columns:2.55em 1fr;line-height:1.45}
 #toc .part span{font-weight:500;font-variant-numeric:tabular-nums;margin-right:.45em;font-size:.92em;padding-top:1px}
 #toc .on{font-weight:600}
-@media(min-width:1330px){#toc{width:268px}}
 article{padding-top:36px;margin:72px auto 0;border-top:1px solid var(--rule)}
 article:first-of-type{padding-top:0;border:0;margin-top:42px}
 .folio{color:var(--ink);font:600 13px/1.6 var(--sans);display:flex;gap:14px;align-items:baseline}
@@ -1273,19 +1281,34 @@ html,body{overflow-anchor:none}
 </main><script>
 (()=>{
  const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s)),root=document.documentElement,body=document.body,nav=$('#toc'),menu=$('#menu');
- const links=$$('#toc a'),heads=links.map(a=>document.getElementById(a.hash.slice(1))),small=matchMedia('(max-width:1329px)');
- function refreshMenu(){menu.setAttribute('aria-expanded',small.matches?body.classList.contains('show'):!body.classList.contains('collapsed'))}
+ const links=$$('#toc a'),heads=links.map(a=>document.getElementById(a.hash.slice(1))),small=matchMedia('(width < 600px)');
+ function refreshMenu(){
+  const open=small.matches?body.classList.contains('show'):!root.classList.contains('collapsed');
+  menu.setAttribute('aria-expanded',open);
+  menu.title=open?'收起目录':'展开目录';
+  if(open)keepInView($('#toc a.on')||links[0]);
+ }
  function hide(){body.classList.remove('show');refreshMenu()}
  function keepInView(l){
   const a=l.getBoundingClientRect(),b=nav.getBoundingClientRect();
   if(a.top<b.top+10||a.bottom>b.bottom-10)nav.scrollTop+=a.top-b.top-b.height*.33;
  }
  menu.onclick=()=>{
-  body.classList.toggle(small.matches?'show':'collapsed');refreshMenu();
-  if(small.matches&&body.classList.contains('show')){let l=$('#toc a.on')||links[0];keepInView(l);l.focus({preventScroll:true})}
+  if(small.matches){
+   body.classList.toggle('show');refreshMenu();
+   if(body.classList.contains('show'))($('#toc a.on')||links[0]).focus({preventScroll:true});
+   return;
+  }
+  // 收放侧栏时正文可能重新换行，让眼前的段落留在原处。
+  const row=scrollY>0&&$$('main h1,main h2,main h3,main h4,main .folio,main p,main li,main figure,main .ledger').find(el=>el.getBoundingClientRect().bottom>=80);
+  const oldTop=row&&row.getBoundingClientRect().top;
+  const collapsed=root.classList.toggle('collapsed');
+  try{localStorage.setItem('native-papers.toc',collapsed?'collapsed':'open')}catch(e){}
+  if(row)scrollBy(0,row.getBoundingClientRect().top-oldTop);
+  refreshMenu();update();
  };
- $('#veil').onclick=hide;$('#toc .close').onclick=hide;nav.addEventListener('click',e=>{if(e.target.closest('a'))hide()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+ $('#veil').onclick=hide;$('#toc .close').onclick=hide;nav.addEventListener('click',e=>{if(small.matches&&e.target.closest('a'))hide()});
+ document.addEventListener('keydown',e=>{if(small.matches&&e.key==='Escape')hide()});
  small.addEventListener('change',hide);refreshMenu();
  let pending=false,prev=-1;
  function repaint(){
@@ -1301,7 +1324,7 @@ html,body{overflow-anchor:none}
    if(prev>=0){links[prev].classList.remove('on');links[prev].removeAttribute('aria-current')}
    const l=links[k];l.classList.add('on');l.setAttribute('aria-current','location');
    $('#current').textContent=l.title||l.lastChild.textContent;
-   if(!small.matches&&!nav.matches(':hover'))keepInView(l);prev=k;
+   if(!small.matches&&!root.classList.contains('collapsed')&&!nav.matches(':hover'))keepInView(l);prev=k;
   }
  }
  function update(){if(!pending){pending=true;requestAnimationFrame(repaint)}}
