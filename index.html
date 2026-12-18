@@ -151,6 +151,16 @@ dialog a{font-size:15px;color:var(--blue)}
 .robot strong{font-size:12.3cqw;line-height:1.27;letter-spacing:.01em;margin:5cqw 0}
 .robot .subtitle{font:700 8.5cqw/1.4 var(--display)}
 .robot .art{width:108%;left:-4%;color:#19458b;bottom:1.5%}
+.pi-one,.narcissus{padding:10cqw 6cqw 0 11cqw}
+.pi-one{--cover:#342136;--tone:#fff0d7}
+.pi-one strong{font:italic 32cqw/.8 Georgia,serif;color:#ff956e}
+.pi-one .subtitle,.narcissus .subtitle{white-space:pre;font:700 9.5cqw/1.36 var(--display);margin:5cqw 0}
+.pi-one .imprint,.narcissus .imprint{font:6cqw/1.3 var(--sans);letter-spacing:.025em}
+.pi-one .imprint{position:absolute;top:16cqw;left:55%;width:43%}
+.pi-one .art{width:92%;left:8%}
+.narcissus{--cover:#c6e6d5;--tone:#0e3b3b;padding-top:11cqw}
+.narcissus strong{font:600 17.2cqw/1 Georgia,serif;letter-spacing:-.048em}
+.narcissus .art{width:90%;left:5%;bottom:1%}
 .monograph{--cover:#244373;--tone:#f9f6e8;--print:#9ddae4;padding:12cqw 7cqw 0 11.5cqw}
 .vol-2{--cover:#135955;--print:#9fe1bb}
 .vol-3{--cover:#793940;--print:#ffca8b}
@@ -218,6 +228,48 @@ dialog a{font-size:15px;color:var(--blue)}
  <circle cx="55" cy="39" r="11.8" fill="#143f37"/>
  <circle cx="55" cy="39" r="9.2" stroke-width=".7"/>
  <path d="M48 35h3.7m1.8 0H57m1 0h3m-12 0 3 9 3-8 2.6 8 3-9" stroke-linejoin="round" stroke-width="1.1"/>
+</symbol>
+<symbol id="grip" viewBox="0 0 200 124">
+ <g fill="none" stroke="#ed967f">
+  <path d="M-5 99Q68 100 91 68T204 12" stroke-dasharray="3 5"/>
+  <g transform="translate(84 72)">
+   <circle r="45" opacity=".3"/><circle r="39" opacity=".58"/><circle r="33"/>
+   <circle r="27" fill="#ff8558" stroke="none"/>
+   <path d="M-27 0h54M0-27c-16 7-16 47 0 54 16-7 16-47 0-54ZM-22-16q22 10 44 0M-22 16q22-10 44 0" stroke="#8c3f40" stroke-width=".8"/>
+  </g>
+  <path d="M0 72h43m-22-4v8m-4-4h8m59 41v11M84 31V10m-4 4h8m54 58h60" opacity=".6"/>
+ </g>
+ <g transform="translate(84 72) rotate(-30)" stroke-linejoin="round">
+  <path d="M66-12h90V12H66zM46-18h22v36H46z" fill="#f7ddbe" stroke="#342136" stroke-width="2"/>
+  <path d="M2-27h17l15 9h14v-17H34L21-40H2Z M2 27h17l15-9h14v17H34L21 40H2Z" fill="#fff0d7" stroke="#342136" stroke-width="1.5"/>
+  <path d="M41-33h14v66H41Z" fill="#ffab7a" stroke="#342136" stroke-width="2"/>
+  <path d="M48-25v50M63-14v28m11-22h82M74 7h82M80-7V7m7-14V7m7-14V7m7-14V7" stroke="#482843" fill="none" stroke-width="1.35"/>
+  <g fill="#342136"><circle cx="14" cy="-33" r="2.8"/><circle cx="14" cy="33" r="2.8"/></g>
+ </g>
+</symbol>
+<symbol id="digital-twin" viewBox="0 0 200 144">
+ <defs>
+  <pattern id="lattice" width="30" height="16" patternUnits="userSpaceOnUse">
+   <path d="m0 0 30 16M0 16 30 0" stroke="#3c837a" fill="none" stroke-width=".55"/>
+  </pattern>
+  <g id="twin-block" stroke-linejoin="round" stroke="currentColor" stroke-width="1.2">
+   <path d="M0 0 24 12V38L0 26Z" fill="var(--left)"/>
+   <path d="M24 12 48 0V26L24 38Z" fill="var(--right)"/>
+   <path d="M0 0 24-12 48 0 24 12Z" fill="var(--top-face)"/>
+  </g>
+ </defs>
+ <path d="M0 70h200v74H0z" fill="url(#lattice)" opacity=".5"/>
+ <path d="M0 70H200" stroke="currentColor" stroke-dasharray="2 3"/>
+ <g style="--top-face:#f8f4cd;--left:#36877b;--right:#0f4a50">
+  <use href="#twin-block" x="54" y="28"/><use href="#twin-block" x="102" y="28"/>
+  <use href="#twin-block" x="78" y="40"/>
+  <use href="#twin-block" x="78" y="14" style="--top-face:#ffda86;--left:#ff9761;--right:#da583b"/>
+ </g>
+ <g transform="translate(0 156) scale(1 -1)" style="--top-face:none;--left:none;--right:none" color="#146459">
+  <use href="#twin-block" x="54" y="28"/><use href="#twin-block" x="102" y="28"/>
+  <use href="#twin-block" x="78" y="40"/><use href="#twin-block" x="78" y="14"/>
+ </g>
+ <path d="M30 37h10m-5-5v10m133-16h10m-5-5v10M35 50v57m138-67v70" fill="none" stroke="currentColor" stroke-dasharray="2.6 2.6"/>
 </symbol>
 <symbol id="go-board" viewBox="0 0 200 165">
  <defs>
@@ -378,7 +430,7 @@ dialog a{font-size:15px;color:var(--blue)}
 <p>若发现错译、署名遗漏或有版权方面的意见，欢迎与维护者联系。</p>
 <a href="https://github.com/xiaooai/native-papers/issues" rel="noopener" target="_blank">在 GitHub 上反馈 ↗</a>
 </dialog>
-<script id="catalog" type="application/json"><!--catalog-->[{"title":"《财富》美国版 · 2026 年 12 月 / 2027 年 1 月合刊","original":"Fortune US · December 2026 / January 2027","author":"Beatrice Nolan · Jeremy Kahn · Emily Forlini · Alyson Shontell · Vivienne Walt · Andrew Nusca · Alexei Oreskovic · Allie Garfinkle · Nick Lichtenberg · Emma Hinchliffe · Catherina Gioino · Adam Erace · Ruth Umoh · Shawn Tully · Sydney Lake · Morgan Chittum · Jeff John Roberts · Phil Wahba · Scott DeCarlo · Sam Forsdick","summary":"从黄仁勋和英伟达到脑机接口与 AI 伦理，再到 Kalshi、Verizon 和 SpaceX 的人物故事。另收录 2027 年投资指南、ETF、全球最佳职场与旅行专栏。","url":"articles/fortune-us-2026-12-2027-01.html","date":"2026-12-18","tags":["商业","杂志","人工智能","投资","财富","Fortune"],"category":"商业与投资","source":"","minutes":198,"featured":false},{"title":"巴菲特致合伙人与股东的信（1957—1983）","original":"Warren Buffett Through the Years · Partnership and Shareholder Letters","author":"Warren Buffett 等","summary":"从合伙企业到伯克希尔·哈撒韦，巴菲特怎样判断一笔投资是否划算？读他写给合伙人与股东的信，看他如何解释业绩、承认失误，并区分好生意与好买卖。","url":"articles/buffett-letters.html","date":"2026-12-17","tags":["价值投资","巴菲特","股东信","商业"],"category":"商业与投资","source":"","minutes":599,"featured":false},{"title":"苦涩的教训","original":"The Bitter Lesson","author":"Rich Sutton","summary":"从国际象棋、围棋到语音识别和计算机视觉，Rich Sutton 回顾了人工智能研究的 70 年。为什么最能用好算力的通用方法，最终总能胜出？","url":"articles/the-bitter-lesson.html","date":"2026-12-16","tags":["人工智能","机器学习","搜索"],"category":"机器学习与机器人","source":"https://www.cs.utexas.edu/~eunsol/courses/data/bitter_lesson.pdf","minutes":6,"featured":false},{"title":"GPT-4 技术报告","original":"GPT-4 Technical Report","author":"OpenAI","summary":"GPT-4 能同时读图和理解文字。报告介绍如何在训练前预测模型表现，并用考试、学术基准和视觉任务评测它的能力。附 GPT-4 系统卡。","url":"articles/gpt-4.html","date":"2026-12-16","tags":["GPT 系列","语言模型","多模态"],"category":"大语言模型","source":"https://arxiv.org/pdf/2303.08774v6","minutes":90,"featured":false},{"title":"GPT-3 · 语言模型是少样本学习者","original":"Language Models are Few-Shot Learners","author":"Tom B. Brown · Benjamin Mann · Nick Ryder · Melanie Subbiah · Jared Kaplan · Prafulla Dhariwal · Arvind Neelakantan · Pranav Shyam · Girish Sastry · Amanda Askell · Sandhini Agarwal · Ariel Herbert-Voss · Gretchen Krueger · Tom Henighan · Rewon Child · Aditya Ramesh · Daniel M. Ziegler · Jeffrey Wu · Clemens Winter · Christopher Hesse · Mark Chen · Eric Sigler · Mateusz Litwin · Scott Gray · Benjamin Chess · Jack Clark · Christopher Berner · Sam McCandlish · Alec Radford · Ilya Sutskever · Dario Amodei","summary":"给出一段指令和几个示例，模型就能学会一项新任务吗？这篇论文用 8 种规模的模型考察上下文学习，最大的 GPT-3 有 1750 亿个参数。","url":"articles/gpt-3.html","date":"2026-12-16","tags":["GPT 系列","语言模型","上下文学习"],"category":"大语言模型","source":"https://arxiv.org/pdf/2005.14165v4","minutes":110,"featured":false},{"title":"GPT-2 · 语言模型是无监督的多任务学习者","original":"Language Models are Unsupervised Multitask Learners","author":"Alec Radford · Jeffrey Wu · Rewon Child · David Luan · Dario Amodei · Ilya Sutskever","summary":"只在网页文本上学习预测下一个词，模型能学会多少种任务？研究者用 WebText 训练 GPT-2，考察它在阅读理解、翻译、问答等任务上的零样本表现。","url":"articles/gpt-2.html","date":"2026-12-16","tags":["GPT 系列","语言模型","多任务学习"],"category":"大语言模型","source":"https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf","minutes":30,"featured":false},{"title":"GPT-1 · 通过生成式预训练提升语言理解能力","original":"Improving Language Understanding by Generative Pre-Training","author":"Alec Radford · Karthik Narasimhan · Tim Salimans · Ilya Sutskever","summary":"先让模型从大量无标注文本中学习，再用少量标注数据微调，同一个 Transformer 就可以做问答、判断文本蕴含关系和评估语义相似度。","url":"articles/gpt-1.html","date":"2026-12-16","tags":["GPT 系列","语言模型","预训练"],"category":"大语言模型","source":"https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf","minutes":18,"featured":false},{"title":"经验时扩展与机器人学“后权重”时代的曙光","original":"Experience-time Scaling and the Dawn of Post-weight Robotics","author":"","summary":"模型权重不变，机器人能靠练习学会什么？Astra 把 400 万次动作中积累的经验写进代码，让下一次抓取更稳、交接更准。","url":"articles/experience-time-scaling.html","date":"2026-12-16","tags":["机器人学","强化学习","具身智能"],"category":"机器学习与机器人","source":"https://experience-time-scaling.github.io/","minutes":43,"featured":true}]<!--/catalog--></script>
+<script id="catalog" type="application/json"><!--catalog-->[{"title":"π₁ · 面向长程推理与灵巧控制的动作原生预训练","original":"π₁: Action-native pre-training for long-horizon reasoning and dexterous control","author":"Physical Intelligence","summary":"π₁ 从纯语言模型出发，联合学习视觉与动作。研究者在八个陌生环境中，用三百多项任务测量机器人能自主应对多长的任务，并检验它如何推理、纠错和迁移到新的机器人本体。","url":"articles/pi-1.html","date":"2026-12-18","tags":["机器人学","具身智能","视觉语言动作模型","VLA","Physical Intelligence","π1","pi1","pi-1","强化学习","灵巧操作"],"category":"机器学习与机器人","source":"https://www.pi.website/download/pi1.pdf","minutes":60,"featured":false},{"title":"Narcissus · 从任意视频重建各类机器人的仿真环境，让智能体在仿真中进化并迁移到真机","original":"Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution","author":"Jin Cao · Wenkun He · Shixun Huang · Haonan Ge · Yunze Liu · Jing Wang · Yunong Liu · Peter Yichen Chen · Zhen Dong · Yuke Zhu · Linxi “Jim” Fan · Song Han · Han Cai","summary":"从机器人视频重建能运行的数字孪生，用真实操作日志校准仿真。NVIDIA 团队在双臂 YAM 工作站上检验了同一套控制器能否迁移到五种未见过的拼板布局。","url":"articles/narcissus.html","date":"2026-12-18","tags":["机器人学","具身智能","数字孪生","仿真","Real-to-Sim","Sim-to-Real","NVIDIA","Narcissus"],"category":"机器学习与机器人","source":"https://arxiv.org/abs/2612.26114","minutes":37,"featured":false},{"title":"《财富》美国版 · 2026 年 12 月 / 2027 年 1 月合刊","original":"Fortune US · December 2026 / January 2027","author":"Beatrice Nolan · Jeremy Kahn · Emily Forlini · Alyson Shontell · Vivienne Walt · Andrew Nusca · Alexei Oreskovic · Allie Garfinkle · Nick Lichtenberg · Emma Hinchliffe · Catherina Gioino · Adam Erace · Ruth Umoh · Shawn Tully · Sydney Lake · Morgan Chittum · Jeff John Roberts · Phil Wahba · Scott DeCarlo · Sam Forsdick","summary":"从黄仁勋和英伟达到脑机接口与 AI 伦理，再到 Kalshi、Verizon 和 SpaceX 的人物故事。另收录 2027 年投资指南、ETF、全球最佳职场与旅行专栏。","url":"articles/fortune-us-2026-12-2027-01.html","date":"2026-12-18","tags":["商业","杂志","人工智能","投资","财富","Fortune"],"category":"商业与投资","source":"","minutes":198,"featured":false},{"title":"巴菲特致合伙人与股东的信（1957—1983）","original":"Warren Buffett Through the Years · Partnership and Shareholder Letters","author":"Warren Buffett 等","summary":"从合伙企业到伯克希尔·哈撒韦，巴菲特怎样判断一笔投资是否划算？读他写给合伙人与股东的信，看他如何解释业绩、承认失误，并区分好生意与好买卖。","url":"articles/buffett-letters.html","date":"2026-12-17","tags":["价值投资","巴菲特","股东信","商业"],"category":"商业与投资","source":"","minutes":599,"featured":false},{"title":"苦涩的教训","original":"The Bitter Lesson","author":"Rich Sutton","summary":"从国际象棋、围棋到语音识别和计算机视觉，Rich Sutton 回顾了人工智能研究的 70 年。为什么最能用好算力的通用方法，最终总能胜出？","url":"articles/the-bitter-lesson.html","date":"2026-12-16","tags":["人工智能","机器学习","搜索"],"category":"机器学习与机器人","source":"https://www.cs.utexas.edu/~eunsol/courses/data/bitter_lesson.pdf","minutes":6,"featured":false},{"title":"GPT-4 技术报告","original":"GPT-4 Technical Report","author":"OpenAI","summary":"GPT-4 能同时读图和理解文字。报告介绍如何在训练前预测模型表现，并用考试、学术基准和视觉任务评测它的能力。附 GPT-4 系统卡。","url":"articles/gpt-4.html","date":"2026-12-16","tags":["GPT 系列","语言模型","多模态"],"category":"大语言模型","source":"https://arxiv.org/pdf/2303.08774v6","minutes":90,"featured":false},{"title":"GPT-3 · 语言模型是少样本学习者","original":"Language Models are Few-Shot Learners","author":"Tom B. Brown · Benjamin Mann · Nick Ryder · Melanie Subbiah · Jared Kaplan · Prafulla Dhariwal · Arvind Neelakantan · Pranav Shyam · Girish Sastry · Amanda Askell · Sandhini Agarwal · Ariel Herbert-Voss · Gretchen Krueger · Tom Henighan · Rewon Child · Aditya Ramesh · Daniel M. Ziegler · Jeffrey Wu · Clemens Winter · Christopher Hesse · Mark Chen · Eric Sigler · Mateusz Litwin · Scott Gray · Benjamin Chess · Jack Clark · Christopher Berner · Sam McCandlish · Alec Radford · Ilya Sutskever · Dario Amodei","summary":"给出一段指令和几个示例，模型就能学会一项新任务吗？这篇论文用 8 种规模的模型考察上下文学习，最大的 GPT-3 有 1750 亿个参数。","url":"articles/gpt-3.html","date":"2026-12-16","tags":["GPT 系列","语言模型","上下文学习"],"category":"大语言模型","source":"https://arxiv.org/pdf/2005.14165v4","minutes":110,"featured":false},{"title":"GPT-2 · 语言模型是无监督的多任务学习者","original":"Language Models are Unsupervised Multitask Learners","author":"Alec Radford · Jeffrey Wu · Rewon Child · David Luan · Dario Amodei · Ilya Sutskever","summary":"只在网页文本上学习预测下一个词，模型能学会多少种任务？研究者用 WebText 训练 GPT-2，考察它在阅读理解、翻译、问答等任务上的零样本表现。","url":"articles/gpt-2.html","date":"2026-12-16","tags":["GPT 系列","语言模型","多任务学习"],"category":"大语言模型","source":"https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf","minutes":30,"featured":false},{"title":"GPT-1 · 通过生成式预训练提升语言理解能力","original":"Improving Language Understanding by Generative Pre-Training","author":"Alec Radford · Karthik Narasimhan · Tim Salimans · Ilya Sutskever","summary":"先让模型从大量无标注文本中学习，再用少量标注数据微调，同一个 Transformer 就可以做问答、判断文本蕴含关系和评估语义相似度。","url":"articles/gpt-1.html","date":"2026-12-16","tags":["GPT 系列","语言模型","预训练"],"category":"大语言模型","source":"https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf","minutes":18,"featured":false},{"title":"经验时扩展与机器人学“后权重”时代的曙光","original":"Experience-time Scaling and the Dawn of Post-weight Robotics","author":"","summary":"模型权重不变，机器人能靠练习学会什么？Astra 把 400 万次动作中积累的经验写进代码，让下一次抓取更稳、交接更准。","url":"articles/experience-time-scaling.html","date":"2026-12-16","tags":["机器人学","强化学习","具身智能"],"category":"机器学习与机器人","source":"https://experience-time-scaling.github.io/","minutes":43,"featured":true}]<!--/catalog--></script>
 <script>
 const $ = s => document.querySelector(s);
 const data = JSON.parse($('#catalog').textContent.replace('<!--catalog-->','').replace('<!--/catalog-->',''));
@@ -522,6 +574,16 @@ function jacket(a){
       cover.classList.add('robot');
       imprint('EXPERIENCE-TIME SCALING');title('经验时扩展');subtitle('与机器人学“后权重”时代的曙光');
       art('mechanism',540,362);
+      break;
+    case 'articles/pi-1.html':
+      cover.classList.add('pi-one');
+      title('π₁');subtitle('面向长程推理\n与灵巧控制的\n动作原生预训练');
+      imprint(author);art('grip',200,124);
+      break;
+    case 'articles/narcissus.html':
+      cover.classList.add('narcissus');
+      title('Narcissus');subtitle('从视频到仿真\n从仿真到真机');
+      imprint(author+' · NVIDIA');art('digital-twin',200,144);
       break;
     default:{
       const volume=/^GPT-([1-4])\s*·?\s*(.+)$/u.exec(a.title);
