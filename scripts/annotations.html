@@ -181,7 +181,7 @@ mark.gw-mark:hover,mark.gw-mark.gw-found{background:color-mix(in srgb,var(--gw-t
   // 跨行内标签的选区仍视为一段，遇到段落边界则加入换行符。
   function indexText(){
     const walk=document.createTreeWalker(article,NodeFilter.SHOW_TEXT);
-    const skip='script,style,noscript,template,svg,dialog,nav,button,textarea,select,footer.footline,header.toolbar,#gw-notes,#gw-toggle,.katex-mathml,.mg-refs,.tools,.series,.back,.foot,.notenum,.original,h2 a[target],h3 a[target],h4 a[target],figcaption a[target]';
+    const skip='[data-no-annotation],script,style,noscript,template,svg,dialog,nav,button,textarea,select,footer.footline,header.toolbar,#gw-notes,#gw-toggle,.katex-mathml,.mg-refs,.tools,.series,.back,.foot,.notenum,.original,h2 a[target],h3 a[target],h4 a[target],figcaption a[target]';
     const rows=[];
     let text='',block,node;
     while((node=walk.nextNode())){

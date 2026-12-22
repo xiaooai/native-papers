@@ -7,6 +7,22 @@ import publish
 
 
 class Catalog(unittest.TestCase):
+    def test_course_images(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            page = ('<a href="./course.html" download>下载</a>'
+                    '<script id="slide-images" type="application/json">'
+                    '{"1":["data:image/webp;base64,YQ=="],'
+                    '"2":["data:image/webp;base64,Yg=="]}</script>')
+            online = publish.web_copy(page, out, 'course.html')
+            self.assertIn('../downloads/course.html', online)
+            self.assertIn('../slides/course/2-1.webp', online)
+            self.assertNotIn('base64', online)
+            self.assertEqual((out / 'slides/course/1-1.webp').read_bytes(), b'a')
+            self.assertEqual((out / 'slides/course/2-1.webp').read_bytes(), b'b')
+            self.assertEqual((out / 'downloads/course.html').read_text(), page)
+            self.assertEqual(publish.web_copy('<p>正文</p>', out, 'other.html'), '<p>正文</p>')
+
     def test_authors(self):
         raw = '''<title>读论文</title><meta name="author" content="Jürgen Schmidhuber">
         <meta name="author" content="Fei-Fei Li"><meta name="date" content="2026-12-16">

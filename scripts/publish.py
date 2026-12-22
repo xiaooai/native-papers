@@ -1,5 +1,6 @@
 """从 articles/*.html 生成公开文库。只用 Python 标准库。"""
 from datetime import date, datetime, timezone, timedelta
+import base64
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -167,6 +168,32 @@ def rss(entries):
     return ET.tostring(rss, encoding='utf-8', xml_declaration=True)
 
 
+def web_copy(page, out, filename):
+    """在线按需读取课件图片，下载版仍为完整单文件。"""
+    start = '<script id="slide-images" type="application/json">'
+    before, found, rest = page.partition(start)
+    if not found:
+        return page
+    data, end, after = rest.partition('</script>')
+    decks = json.loads(data)
+    assets = out / 'slides' / Path(filename).stem
+    assets.mkdir(parents=True, exist_ok=True)
+    for deck, images in enumerate(decks.values(), 1):
+        for i, url in enumerate(images):
+            prefix, _, payload = url.partition(',')
+            if prefix != 'data:image/webp;base64':
+                raise ValueError(f'{filename} 课件图片格式错误')
+            image = assets / f'{deck}-{i+1}.webp'
+            image.write_bytes(base64.b64decode(payload, validate=True))
+            images[i] = '../' + image.relative_to(out).as_posix()
+    downloads = out / 'downloads'
+    downloads.mkdir(exist_ok=True)
+    (downloads / filename).write_text(page, encoding='utf-8')
+    name = quote(filename)
+    before = before.replace(f'href="./{name}" download', f'href="../downloads/{name}" download', 1)
+    return before + start + json.dumps(decks) + end + after
+
+
 def build():
     out = ROOT / 'dist'
     source = ROOT / 'articles'
@@ -178,7 +205,8 @@ def build():
         raw = without_annotations(path.read_text(encoding='utf-8-sig'))
         entry = metadata(path, raw)
         entries.append(entry)
-        (out / 'articles' / path.name).write_text(library_controls(raw, entry), encoding='utf-8')
+        page = web_copy(library_controls(raw, entry), out, path.name)
+        (out / 'articles' / path.name).write_text(page, encoding='utf-8')
         print(entry['date'], entry['title'], entry['minutes'], '分钟')
     if not entries:
         raise ValueError('articles 目录里没有 HTML 文章')
