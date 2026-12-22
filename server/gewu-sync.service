@@ -1,0 +1,23 @@
+[Unit]
+Description=Gewu reading sync
+After=network.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=gewu-sync
+StateDirectoryMode=0700
+WorkingDirectory=/opt/gewu-sync
+ExecStart=/usr/bin/python3 -B sync.py
+Restart=on-failure
+UMask=0077
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+MemoryMax=300M
+TasksMax=32
+
+[Install]
+WantedBy=multi-user.target

@@ -191,6 +191,12 @@ dialog a{font-size:15px;color:var(--blue)}
 @media(max-width:800px){header{height:68px}.brand{gap:6px}.brandmark{width:28px}nav{gap:16px;font-size:14px}nav .group,nav .rule{display:none}#collection>.titlebar{gap:13px;flex-wrap:wrap}.tools{width:100%;justify-content:space-between}.search{flex:1;width:auto}.shelf.half{grid-column:1/-1}#results.shelves{--aisle:12px;--edge:4px}.shelf .tier{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:1fr 75px 30px;gap:8px}.row .row-heading{grid-row:1;grid-column:1/4}.duration{justify-self:start}.row a strong{font-size:19px}.foot{padding-top:25px}.foot .group{gap:14px}}
 @media(max-width:550px){.shell{width:93%}nav{gap:12px;font-size:13px}nav #about,.wordmark small{display:none}.wordmark{font-size:19px}.tools{gap:10px}.search{width:100px}.search kbd{display:none}.book{width:88%}#collection{margin-top:18px}#collection>.titlebar{margin-bottom:24px}}
 .row summary{cursor:pointer}.row details[open] summary{color:var(--blue)}
+#resume{display:flex;align-items:center;gap:16px;margin-bottom:25px;padding:13px 18px;background:var(--wash);border-radius:8px;font-size:14px}
+#resume b,#resume span:last-child{white-space:nowrap;color:var(--blue)}
+#resume .resume-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+#resume .resume-detail{font-size:13px;color:var(--soft);max-width:31%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.read-line{position:absolute;left:0;right:0;bottom:0;background:#0003;height:4px;z-index:4}
+.read-line i{height:100%;display:block;background:#6cceef;box-shadow:0 0 0 1px #0b274438}
 </style>
 </head>
 <body>
@@ -426,11 +432,12 @@ dialog a{font-size:15px;color:var(--blue)}
 <div class="titlebar"><h2>关于格物译丛</h2><button aria-label="关闭" class="close">×</button></div>
 <p>格物译丛收录值得反复阅读的论文、长文、书信和杂志。点击书封开始阅读，切到列表可以查看英文标题、作者和原文链接。</p>
 <p>译文由 AI 辅助完成。作者姓名、图表内容和参考文献沿用原文，图注和表注译成中文。文中的“我们”指原作者，研究观点与实验结论也来自原文。遇到疑问，可以从译文跳转核对。</p>
-<p>选中文字可高亮或写批注，点击已标注的文字可编辑或删除。收藏和标注只保存在当前浏览器。换设备或清除网站数据前，请在文章顶部的「标注」里导出备份。</p>
+<p>选中文字可高亮或写批注。打开「云同步」生成私人同步码，换设备后输入同一个码即可同步标注和阅读进度。未连接时数据保存在本机。收藏仅保存在当前浏览器。</p>
 <p>若发现错译、署名遗漏或有版权方面的意见，欢迎与维护者联系。</p>
 <a href="https://github.com/xiaooai/native-papers/issues" rel="noopener" target="_blank">在 GitHub 上反馈 ↗</a>
 </dialog>
 <script id="catalog" type="application/json"><!--catalog-->[{"title":"π₁ · 面向长程推理与灵巧控制的动作原生预训练","original":"π₁: Action-native pre-training for long-horizon reasoning and dexterous control","author":"Physical Intelligence","summary":"π₁ 从纯语言模型出发，联合学习视觉与动作。研究者在八个陌生环境中，用三百多项任务测量机器人能自主应对多长的任务，并检验它如何推理、纠错和迁移到新的机器人本体。","url":"articles/pi-1.html","date":"2026-12-18","tags":["机器人学","具身智能","视觉语言动作模型","VLA","Physical Intelligence","π1","pi1","pi-1","强化学习","灵巧操作"],"category":"机器学习与机器人","source":"https://www.pi.website/download/pi1.pdf","minutes":60,"featured":false},{"title":"Narcissus · 从任意视频重建各类机器人的仿真环境，让智能体在仿真中进化并迁移到真机","original":"Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution","author":"Jin Cao · Wenkun He · Shixun Huang · Haonan Ge · Yunze Liu · Jing Wang · Yunong Liu · Peter Yichen Chen · Zhen Dong · Yuke Zhu · Linxi “Jim” Fan · Song Han · Han Cai","summary":"从机器人视频重建能运行的数字孪生，用真实操作日志校准仿真。NVIDIA 团队在双臂 YAM 工作站上检验了同一套控制器能否迁移到五种未见过的拼板布局。","url":"articles/narcissus.html","date":"2026-12-18","tags":["机器人学","具身智能","数字孪生","仿真","Real-to-Sim","Sim-to-Real","NVIDIA","Narcissus"],"category":"机器学习与机器人","source":"https://arxiv.org/abs/2612.26114","minutes":37,"featured":false},{"title":"《财富》美国版 · 2026 年 12 月 / 2027 年 1 月合刊","original":"Fortune US · December 2026 / January 2027","author":"Beatrice Nolan · Jeremy Kahn · Emily Forlini · Alyson Shontell · Vivienne Walt · Andrew Nusca · Alexei Oreskovic · Allie Garfinkle · Nick Lichtenberg · Emma Hinchliffe · Catherina Gioino · Adam Erace · Ruth Umoh · Shawn Tully · Sydney Lake · Morgan Chittum · Jeff John Roberts · Phil Wahba · Scott DeCarlo · Sam Forsdick","summary":"从黄仁勋和英伟达到脑机接口与 AI 伦理，再到 Kalshi、Verizon 和 SpaceX 的人物故事。另收录 2027 年投资指南、ETF、全球最佳职场与旅行专栏。","url":"articles/fortune-us-2026-12-2027-01.html","date":"2026-12-18","tags":["商业","杂志","人工智能","投资","财富","Fortune"],"category":"商业与投资","source":"","minutes":198,"featured":false},{"title":"巴菲特致合伙人与股东的信（1957—1983）","original":"Warren Buffett Through the Years · Partnership and Shareholder Letters","author":"Warren Buffett 等","summary":"从合伙企业到伯克希尔·哈撒韦，巴菲特怎样判断一笔投资是否划算？读他写给合伙人与股东的信，看他如何解释业绩、承认失误，并区分好生意与好买卖。","url":"articles/buffett-letters.html","date":"2026-12-17","tags":["价值投资","巴菲特","股东信","商业"],"category":"商业与投资","source":"","minutes":599,"featured":false},{"title":"苦涩的教训","original":"The Bitter Lesson","author":"Rich Sutton","summary":"从国际象棋、围棋到语音识别和计算机视觉，Rich Sutton 回顾了人工智能研究的 70 年。为什么最能用好算力的通用方法，最终总能胜出？","url":"articles/the-bitter-lesson.html","date":"2026-12-16","tags":["人工智能","机器学习","搜索"],"category":"机器学习与机器人","source":"https://www.cs.utexas.edu/~eunsol/courses/data/bitter_lesson.pdf","minutes":6,"featured":false},{"title":"GPT-4 技术报告","original":"GPT-4 Technical Report","author":"OpenAI","summary":"GPT-4 能同时读图和理解文字。报告介绍如何在训练前预测模型表现，并用考试、学术基准和视觉任务评测它的能力。附 GPT-4 系统卡。","url":"articles/gpt-4.html","date":"2026-12-16","tags":["GPT 系列","语言模型","多模态"],"category":"大语言模型","source":"https://arxiv.org/pdf/2303.08774v6","minutes":90,"featured":false},{"title":"GPT-3 · 语言模型是少样本学习者","original":"Language Models are Few-Shot Learners","author":"Tom B. Brown · Benjamin Mann · Nick Ryder · Melanie Subbiah · Jared Kaplan · Prafulla Dhariwal · Arvind Neelakantan · Pranav Shyam · Girish Sastry · Amanda Askell · Sandhini Agarwal · Ariel Herbert-Voss · Gretchen Krueger · Tom Henighan · Rewon Child · Aditya Ramesh · Daniel M. Ziegler · Jeffrey Wu · Clemens Winter · Christopher Hesse · Mark Chen · Eric Sigler · Mateusz Litwin · Scott Gray · Benjamin Chess · Jack Clark · Christopher Berner · Sam McCandlish · Alec Radford · Ilya Sutskever · Dario Amodei","summary":"给出一段指令和几个示例，模型就能学会一项新任务吗？这篇论文用 8 种规模的模型考察上下文学习，最大的 GPT-3 有 1750 亿个参数。","url":"articles/gpt-3.html","date":"2026-12-16","tags":["GPT 系列","语言模型","上下文学习"],"category":"大语言模型","source":"https://arxiv.org/pdf/2005.14165v4","minutes":110,"featured":false},{"title":"GPT-2 · 语言模型是无监督的多任务学习者","original":"Language Models are Unsupervised Multitask Learners","author":"Alec Radford · Jeffrey Wu · Rewon Child · David Luan · Dario Amodei · Ilya Sutskever","summary":"只在网页文本上学习预测下一个词，模型能学会多少种任务？研究者用 WebText 训练 GPT-2，考察它在阅读理解、翻译、问答等任务上的零样本表现。","url":"articles/gpt-2.html","date":"2026-12-16","tags":["GPT 系列","语言模型","多任务学习"],"category":"大语言模型","source":"https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf","minutes":30,"featured":false},{"title":"GPT-1 · 通过生成式预训练提升语言理解能力","original":"Improving Language Understanding by Generative Pre-Training","author":"Alec Radford · Karthik Narasimhan · Tim Salimans · Ilya Sutskever","summary":"先让模型从大量无标注文本中学习，再用少量标注数据微调，同一个 Transformer 就可以做问答、判断文本蕴含关系和评估语义相似度。","url":"articles/gpt-1.html","date":"2026-12-16","tags":["GPT 系列","语言模型","预训练"],"category":"大语言模型","source":"https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf","minutes":18,"featured":false},{"title":"经验时扩展与机器人学“后权重”时代的曙光","original":"Experience-time Scaling and the Dawn of Post-weight Robotics","author":"","summary":"模型权重不变，机器人能靠练习学会什么？Astra 把 400 万次动作中积累的经验写进代码，让下一次抓取更稳、交接更准。","url":"articles/experience-time-scaling.html","date":"2026-12-16","tags":["机器人学","强化学习","具身智能"],"category":"机器学习与机器人","source":"https://experience-time-scaling.github.io/","minutes":43,"featured":true}]<!--/catalog--></script>
+<!--gewu-sync-->
 <script>
 const $ = s => document.querySelector(s);
 const data = JSON.parse($('#catalog').textContent.replace('<!--catalog-->','').replace('<!--/catalog-->',''));
@@ -538,6 +545,7 @@ function lineArt(n){
   }
   return art;
 }
+let reading={};
 function jacket(a){
   const cover=el('a','','jacket');
   cover.href=a.url;
@@ -598,6 +606,13 @@ function jacket(a){
       }
     }
   }
+  const pos=reading[a.url];
+  if(pos?.ratio>0){
+    const pct=Math.round(pos.ratio*100);
+    const line=el('span','','read-line'), fill=el('i');
+    fill.style.width=pct+'%';line.append(fill);cover.append(line);
+    cover.title+='\n已读 '+pct+'%';
+  }
   return cover;
 }
 function book(a){
@@ -611,7 +626,7 @@ function readAnnotations(){
   const entries=[];
   for(const article of data){
     try{
-      const list=JSON.parse(localStorage.getItem('native-papers.annotations.v1:'+article.url)||'[]');
+      const list=window.Gewu?Gewu.readNotes(article.url):JSON.parse(localStorage.getItem('native-papers.annotations.v1:'+article.url)||'[]');
       if(!Array.isArray(list))continue;
       for(const n of list){
         if(typeof n?.id!=='string'||!/^[a-z0-9-]{1,64}$/i.test(n.id)||typeof n.quote!=='string'||typeof n.body!=='string'||!Number.isSafeInteger(n.updated))continue;
@@ -689,7 +704,20 @@ function shelves(groups){
 function words(text){
   return text.toLocaleLowerCase().replace(/\bgpt[\s‑–-]*(\d+)\b/g,'gpt-$1');
 }
+function renderResume(){
+  reading=window.Gewu?.positions()||{};
+  const latest=data.filter(a=>reading[a.url]?.anchor||(reading[a.url]?.ratio>0&&reading[a.url].ratio<.999))
+    .sort((a,b)=>reading[b.url].updated-reading[a.url].updated)[0];
+  $('#resume')?.remove();
+  if(!latest||['#saved','#annotations'].includes(location.hash)||filter.value||search.value.trim())return;
+  const pos=reading[latest.url],resume=el('a');
+  resume.id='resume';resume.href=latest.url+'#gw-resume';
+  resume.append(el('b','继续阅读'),el('span',latest.title,'resume-title'),
+    el('span',pos.chapter,'resume-detail'),el('span',pos.anchor?'→':Math.max(1,Math.round(pos.ratio*100))+'%　→'));
+  $('#results').before(resume);
+}
 function refresh(){
+  renderResume();
   const onlySaved=location.hash==='#saved',onlyNotes=location.hash==='#annotations';
   for(const link of document.querySelectorAll('nav .tab')){
     const active=link.id===(onlyNotes?'annotations':onlySaved?'saved':'home');
@@ -718,7 +746,7 @@ function refresh(){
     const all=readAnnotations();
     found=all.filter(({article,n})=>match(article,n.quote+' '+n.body));
     empty=all.length===0;
-    emptyMessage='还没有标注。打开文章，选中文字即可高亮或写批注。标注只保存在当前浏览器。';
+    emptyMessage='还没有标注。打开文章，选中文字即可高亮或写批注。';
     results.replaceChildren(...found.map(annotationRow));
   }else{
     const all=onlySaved?data.filter(a=>saved.has(a.url)):data;
@@ -750,9 +778,10 @@ for(const tab of document.querySelectorAll('nav .tab'))tab.onclick=e=>{
 };
 window.addEventListener('hashchange',()=>{reset();scrollTo(0,0)});
 window.addEventListener('pageshow',()=>{saved=loadSaved();refresh()});
-window.addEventListener('storage',()=>{saved=loadSaved();refresh()});
+window.addEventListener('gewu-change',refresh);
+window.addEventListener('storage',e=>{if(!e.key?.startsWith('native-papers.sync.')){saved=loadSaved();refresh()}});
 window.addEventListener('keydown',e=>{
-  if(e.key==='/' && !e.metaKey && !e.ctrlKey && document.activeElement!==$('#search') && !$('#information').open){
+  if(e.key==='/' && !e.metaKey && !e.ctrlKey && document.activeElement!==$('#search') && !$('dialog[open]')){
     e.preventDefault();$('#search').focus();
   }
 });

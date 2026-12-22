@@ -1361,6 +1361,7 @@ html,body{overflow-anchor:none}
  }catch{}
  let rememberTimer;
  function remember(){
+  if(document.getElementById('gs-dialog'))return;
   const rows=blocks[prev-1];
   if(!rows||scrollY<240)return;
   const point=rows.find(b=>b.getBoundingClientRect().bottom>80)||rows[rows.length-1];

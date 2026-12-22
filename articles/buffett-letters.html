@@ -3651,6 +3651,7 @@ html,body{overflow-anchor:none}
  }catch{}
  let t;
  function record(){
+  if(document.getElementById('gs-dialog'))return;
   if(scrollY<400||prev<1)return;
   let a=0,b=blocks.length;
   while(a<b){const m=(a+b)>>1;if(blocks[m].getBoundingClientRect().bottom<80)a=m+1;else b=m;}

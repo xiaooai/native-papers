@@ -81,7 +81,7 @@ mark.gw-mark:hover,mark.gw-mark.gw-found{background:color-mix(in srgb,var(--gw-t
     <div class="gw-heading"><b>本文标注</b><button type="button" class="gw-close" aria-label="关闭标注列表">×</button></div>
     <div id="gw-items"></div>
     <div id="gw-foot">
-      <small>标注只保存在当前浏览器。清除网站数据或换设备前，请先导出备份。</small>
+      <small id="gw-storage">标注保存在本机，可以导出备份。</small>
       <div class="gw-tools">
         <button type="button" id="gw-export" class="gw-action">导出标注</button>
         <button type="button" id="gw-import" class="gw-action">导入标注</button>
@@ -105,6 +105,7 @@ mark.gw-mark:hover,mark.gw-mark.gw-found{background:color-mix(in srgb,var(--gw-t
   </dialog>
   <div id="gw-status" class="gw-surface" role="status" aria-live="polite"></div>
 </div>
+<!--gewu-sync-->
 <script>
 (()=>{
   'use strict';
@@ -149,13 +150,15 @@ mark.gw-mark:hover,mark.gw-mark.gw-found{background:color-mix(in srgb,var(--gw-t
     });
   }
   function read(){
+    if(window.Gewu)return validate(Gewu.readNotes(page));
     const raw=localStorage.getItem(key);
     return raw==null?[]:validate(JSON.parse(raw));
   }
   function change(update){
     try{
       const next=validate(update(read()));
-      localStorage.setItem(key,JSON.stringify(next));
+      if(window.Gewu)Gewu.saveNotes(page,next);
+      else localStorage.setItem(key,JSON.stringify(next));
       notes=next;
     }catch(e){
       const message=e instanceof DOMException||e instanceof SyntaxError?
@@ -489,6 +492,12 @@ const file=$('#gw-file'), format='gewu-annotations-v1';
     if(index)items.scrollTop=index.offsetTop-64;
   }
   window.addEventListener('storage',e=>{if(e.key===key||e.key===null)load()});
+  window.addEventListener('gewu-change',e=>{
+    if(e.detail!=='notes')return;
+    const waiting=location.hash.startsWith('#gw-note-')&&!notes.some(n=>'#gw-note-'+n.id===location.hash);
+    load();
+    if(waiting&&notes.some(n=>'#gw-note-'+n.id===location.hash))followHash();
+  });
   window.addEventListener('pageshow',e=>{if(e.persisted)load()});
   window.addEventListener('hashchange',followHash);
   load();

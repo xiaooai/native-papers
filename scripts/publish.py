@@ -131,9 +131,16 @@ def without_annotations(html):
     return html
 
 
+def sync_controls():
+    base = ROOT / 'scripts'
+    template = (base / 'sync.html').read_text(encoding='utf-8')
+    return template.replace('/* sync-script */', (base / 'sync.js').read_text(encoding='utf-8'))
+
+
 def with_annotations(html, url):
     """将标注工具内嵌在发布的 HTML 中，单页下载后仍可使用。"""
     component = (ROOT / 'scripts' / 'annotations.html').read_text(encoding='utf-8')
+    component = component.replace('<!--gewu-sync-->', sync_controls())
     style, controls = component.split('<!--controls-->', 1)
     for part, tag, content in [('style', 'head', style), ('ui', 'body', controls)]:
         start, end = f'<!--gw-{part}-->', f'<!--/gw-{part}-->'
@@ -177,6 +184,7 @@ def build():
         raise ValueError('articles 目录里没有 HTML 文章')
     entries.sort(key=lambda a: (a['date'], a['url']), reverse=True)
     page = (ROOT / 'index.html').read_text(encoding='utf-8')
+    page = page.replace('<!--gewu-sync-->', sync_controls())
     data = json.dumps(entries, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     page = re.sub(r'<!--catalog-->.*?<!--/catalog-->', lambda _: '<!--catalog-->' + data + '<!--/catalog-->', page, count=1, flags=re.S)
     fallback = ''.join(f'<p><a href="{a["url"]}">{escape(a["title"])}</a></p>' for a in entries)
